@@ -1654,13 +1654,7 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
 }
 
 .studio-map .leaflet-control-attribution {
-  background: rgba(10, 11, 13, 0.72) !important;
-  color: rgba(255, 255, 255, 0.5) !important;
-  font-size: 10px;
-}
-
-.studio-map .leaflet-control-attribution a {
-  color: rgba(255, 255, 255, 0.7) !important;
+  display: none !important;
 }
 
 .mstf-pin {

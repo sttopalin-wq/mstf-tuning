@@ -562,7 +562,8 @@
     const map = window.L.map(mapEl, {
       center: coords,
       zoom: 16,
-      scrollWheelZoom: false
+      scrollWheelZoom: false,
+      attributionControl: false
     });
 
     const osmTiles = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
