@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSTF Tuning — Тюнинг и дооснащение автомобилей в Махачкале</title>
+  <meta name="description" content="MSTF Tuning в Махачкале: установка Android-магнитол, камер 360°, кастомных рулей, чип-тюнинг и автоэлектрика уровня OEM+. Проспект Али-Гаджи Акушинского, 427.">
+  <meta name="theme-color" content="#0A0B0D">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Floating Service Image Preview (Desktop) -->
+  <div class="service-preview" id="servicePreview" aria-hidden="true">
+    <img src="" alt="" id="servicePreviewImg">
+  </div>
+
+  <!-- Custom subtle cursor ring (desktop only) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="brand" aria-label="MSTF Tuning — на главную">
+        <span class="brand__mark">MSTF</span>
+        <span class="brand__sub">TUNING</span>
+        <span class="brand__code">MKX // 05</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#hero" class="nav__link">Главная</a>
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#configurator" class="nav__link">Подбор</a>
+        <a href="#gallery" class="nav__link">Галерея</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="https://www.instagram.com/mstf.tuning/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram MSTF Tuning" title="Instagram @mstf.tuning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://wa.me/79364443343?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BF%D0%BE%20%D0%B4%D0%BE%D0%BE%D1%81%D0%BD%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D1%8E%20%D0%B0%D0%B2%D1%82%D0%BE." target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn--accent" aria-label="Написать в WhatsApp" title="WhatsApp +7 (936) 444-33-43">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </a>
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav">
+      <a href="#hero" class="mobile-drawer__link">Главная</a>
+      <a href="#services" class="mobile-drawer__link">Услуги</a>
+      <a href="#configurator" class="mobile-drawer__link">Подбор под авто</a>
+      <a href="#gallery" class="mobile-drawer__link">Галерея работ</a>
+      <a href="#contacts" class="mobile-drawer__link">Контакты</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <p class="mono-label">МАХАЧКАЛА · АКУШИНСКОГО, 427</p>
+      <a href="tel:+79364443343" class="mobile-drawer__phone">+7 (936) 444-33-43</a>
+      <div class="mobile-drawer__socials">
+        <a href="https://wa.me/79364443343" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full">Написать в WhatsApp</a>
+        <a href="https://www.instagram.com/mstf.tuning/" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark btn--full">Instagram @mstf.tuning</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section: Unified 5-in-1 Atelier Opening -->
+    <section class="hero" id="hero">
+      <div class="container hero__header-block">
+        <div class="hero__top-meta hero-anim">
+          <span class="status-dot"></span>
+          <span class="mono-label">МАХАЧКАЛА · ПРОСП. АЛИ-ГАДЖИ АКУШИНСКОГО, 427</span>
+        </div>
+
+        <div class="hero__headline-row">
+          <h1 class="hero__title">
+            <span class="line-mask"><span class="line-inner">Тюнинг и дооснащение</span></span>
+            <span class="line-mask"><span class="line-inner">авто в Махачкале</span></span>
+          </h1>
+          <div class="hero__editorial-aside hero-anim">
+            <p class="hero__subtitle">
+              Штатные Android-системы, кастомные рули, камеры 360° и автоэлектрика уровня OEM+.
+            </p>
+            <div class="hero__cta-group">
+              <a href="#configurator" class="btn btn--primary magnetic">
+                <span>Подобрать под свой авто</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="https://wa.me/79364443343?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5%20%D0%BE%D0%B1%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%D1%85%20MSTF%20Tuning." target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concept 5: Editorial Portal that expands on scroll -->
+      <div class="portal-stage" id="portalStage">
+        <div class="portal-frame" id="portalFrame">
+          <!-- Concept 1: Ignition Darkness Overlay -->
+          <div class="ignition-veil" id="ignitionVeil" aria-hidden="true">
+            <div class="ignition-veil__hud">
+              <span class="mono-label">IGNITION // ЗАПУСК СИСТЕМЫ</span>
+            </div>
+          </div>
+
+          <!-- Concept 3: Slow-Mo Showreel / Ambient Motion Layer -->
+          <div class="showreel-layer" id="showreelLayer">
+            <!-- After (OEM+ MSTF Tuning) -->
+            <img src="assets/images/hero-interior.jpg" alt="Дооснащенный салон автомобиля MSTF Tuning" class="portal-img portal-img--after" id="heroParallax">
+          </div>
+
+          <!-- Concept 2: Interactive Before / After Split -->
+          <div class="split-before" id="splitBefore">
+            <img src="assets/images/hero-interior.jpg" alt="Базовый салон до тюнинга" class="portal-img portal-img--before">
+            <span class="split-badge split-badge--before">STOCK // ДО</span>
+          </div>
+          <span class="split-badge split-badge--after">OEM+ // ПОСЛЕ</span>
+
+          <div class="split-divider" id="splitDivider" role="slider" aria-label="Сравнение до и после тюнинга" aria-valuemin="10" aria-valuemax="90" aria-valuenow="52" tabindex="0">
+            <div class="split-divider__line"></div>
+            <div class="split-divider__handle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- Concept 4: Digital HUD Grid & Interactive Hotspots -->
+          <div class="hud-overlay" aria-hidden="false">
+            <div class="hud-corner hud-corner--tl"></div>
+            <div class="hud-corner hud-corner--tr"></div>
+            <div class="hud-corner hud-corner--bl"></div>
+            <div class="hud-corner hud-corner--br"></div>
+
+            <div class="hud-telemetry">
+              <span class="mono-label">42.999° N · 47.469° E</span>
+              <button type="button" class="hud-mode-btn" id="showreelToggleBtn" title="Переключить режим Slow-Mo Showreel">
+                <span class="hud-mode-dot"></span>
+                <span>SHOWREEL: ON</span>
+              </button>
+            </div>
+
+            <!-- Interactive Hotspots -->
+            <div class="hotspot" style="left: 33%; top: 56%;">
+              <button type="button" class="hotspot__dot" aria-label="Кастомный руль Carbon"></button>
+              <div class="hotspot__card">
+                <span class="hotspot__tag">ИНТЕРЬЕР</span>
+                <strong>Руль Carbon &amp; Alcantara</strong>
+                <p>Анатомия, перфорированная кожа и адаптация всех штатных кнопок.</p>
+                <a href="#configurator">Подобрать →</a>
+              </div>
+            </div>
+
+            <div class="hotspot" style="left: 56%; top: 44%;">
+              <button type="button" class="hotspot__dot" aria-label="Штатная Android-магнитола QLED 2K"></button>
+              <div class="hotspot__card">
+                <span class="hotspot__tag">МУЛЬТИМЕДИА</span>
+                <strong>Android QLED 2K + CarPlay</strong>
+                <p>Беспроводной CarPlay, штатный звук и подключение Pin-to-Pin.</p>
+                <a href="#configurator">Подобрать →</a>
+              </div>
+            </div>
+
+            <div class="hotspot" style="left: 73%; top: 62%;">
+              <button type="button" class="hotspot__dot" aria-label="Камеры 360 и Ambient подсветка"></button>
+              <div class="hotspot__card">
+                <span class="hotspot__tag">ОБЗОР И СВЕТ</span>
+                <strong>Камеры 360° &amp; Ambient</strong>
+                <p>Круговой 3D-обзор с калибровкой и контурная подсветка салона.</p>
+                <a href="#configurator">Подобрать →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__spotlight" id="heroSpotlight"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero__specs hero-anim">
+          <div class="hero__spec-item">
+            <span class="hero__spec-val">Pin-to-Pin</span>
+            <span class="hero__spec-label">Штатное подключение</span>
+          </div>
+          <div class="hero__spec-item">
+            <span class="hero__spec-val">Любые авто</span>
+            <span class="hero__spec-label">От Lada до Mercedes-Benz</span>
+          </div>
+          <div class="hero__spec-item">
+            <span class="hero__spec-val">4.3 ★</span>
+            <span class="hero__spec-label">Рейтинг на Яндекс Картах</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>ANDROID QLED 2K</span>
+        <span class="ticker__dot">·</span>
+        <span>КАМЕРЫ КРУГОВОГО ОБЗОРА 360°</span>
+        <span class="ticker__dot">·</span>
+        <span>КАСТОМНЫЕ РУЛИ CARBON</span>
+        <span class="ticker__dot">·</span>
+        <span>APPLE CARPLAY &amp; ANDROID AUTO</span>
+        <span class="ticker__dot">·</span>
+        <span>ШТАТНЫЙ МОНТАЖ PIN-TO-PIN</span>
+        <span class="ticker__dot">·</span>
+        <span>AMBIENT LIGHT</span>
+        <span class="ticker__dot">·</span>
+        <span>ANDROID QLED 2K</span>
+        <span class="ticker__dot">·</span>
+        <span>КАМЕРЫ КРУГОВОГО ОБЗОРА 360°</span>
+        <span class="ticker__dot">·</span>
+        <span>КАСТОМНЫЕ РУЛИ CARBON</span>
+        <span class="ticker__dot">·</span>
+        <span>APPLE CARPLAY &amp; ANDROID AUTO</span>
+        <span class="ticker__dot">·</span>
+        <span>ШТАТНЫЙ МОНТАЖ PIN-TO-PIN</span>
+        <span class="ticker__dot">·</span>
+        <span>AMBIENT LIGHT</span>
+        <span class="ticker__dot">·</span>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section section--light" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label mono-label--dark">01 // СПЕЦИАЛИЗАЦИЯ</span>
+            <h2 class="section-title">Ключевые направления</h2>
+          </div>
+          <p class="section-desc">
+            Подбираем комплектующие под конкретную комплектацию автомобиля, сохраняя штатные функции, кнопки на руле и заводскую эстетику салона.
+          </p>
+        </div>
+
+        <div class="services-list">
+          <article class="service-row reveal" data-service="headunit" data-img="assets/images/android-headunit.jpg">
+            <div class="service-row__num">01</div>
+            <div class="service-row__main">
+              <h3 class="service-row__title">Android-магнитолы и CarPlay</h3>
+              <p class="service-row__text">QLED 2K экраны, беспроводной Apple CarPlay и Android Auto, интеграция со штатным усилителем и бортовым компьютером.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__tag">Teyes · OEM+ · CarPlay</span>
+              <a href="#configurator" class="service-row__link">Подобрать →</a>
+            </div>
+          </article>
+
+          <article class="service-row reveal" data-service="camera" data-img="assets/images/camera-360.jpg">
+            <div class="service-row__num">02</div>
+            <div class="service-row__main">
+              <h3 class="service-row__title">Камеры 360° и парковочные системы</h3>
+              <p class="service-row__text">Системы кругового обзора 3D с точной калибровкой по матам, AHD-камеры заднего вида с динамическими линиями и омыватели.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__tag">360° Bird-View · AHD</span>
+              <a href="#configurator" class="service-row__link">Подобрать →</a>
+            </div>
+          </article>
+
+          <article class="service-row reveal" data-service="steering" data-img="assets/images/custom-steering.jpg">
+            <div class="service-row__num">03</div>
+            <div class="service-row__main">
+              <h3 class="service-row__title">Кастомные рули и анатомия</h3>
+              <p class="service-row__text">Установка спортивных и рестайлинговых рулей с карбоном, алькантарой, LED-индикацией, подогревом и полной адаптацией кнопок.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__tag">Карбон · Наппа · Алькантара</span>
+              <a href="#configurator" class="service-row__link">Подобрать →</a>
+            </div>
+          </article>
+
+          <article class="service-row reveal" data-service="electric" data-img="assets/images/ambient-retrofit.jpg">
+            <div class="service-row__num">04</div>
+            <div class="service-row__main">
+              <h3 class="service-row__title">Автоэлектрика, подсветка и чип-тюнинг</h3>
+              <p class="service-row__text">Контурная подсветка салона Ambient Light, активация скрытых опций, диагностика электроники и настройка блоков управления.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__tag">Ambient · Stage 1 · Диагностика</span>
+              <a href="#configurator" class="service-row__link">Подобрать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Interactive Configurator -->
+    <section class="section section--dark" id="configurator">
+      <div class="container">
+        <div class="section-head section-head--dark reveal">
+          <div>
+            <span class="mono-label">02 // КОНФИГУРАТОР</span>
+            <h2 class="section-title section-title--light">Подбор решений в 3 шага</h2>
+          </div>
+          <p class="section-desc section-desc--light">
+            Выберите марку, модель и год выпуска — система сразу покажет совместимые позиции с готовым запросом для WhatsApp.
+          </p>
+        </div>
+
+        <div class="configurator reveal" id="configuratorApp">
+          <!-- Progress & Summary Bar -->
+          <div class="configurator__header">
+            <div class="steps-indicator" role="tablist" aria-label="Шаги подбора">
+              <button type="button" class="step-pill is-active" data-step="1">
+                <span class="step-pill__num">01</span>
+                <span class="step-pill__label" id="step1Label">Марка</span>
+              </button>
+              <span class="step-divider">/</span>
+              <button type="button" class="step-pill" data-step="2" disabled>
+                <span class="step-pill__num">02</span>
+                <span class="step-pill__label" id="step2Label">Модель</span>
+              </button>
+              <span class="step-divider">/</span>
+              <button type="button" class="step-pill" data-step="3" disabled>
+                <span class="step-pill__num">03</span>
+                <span class="step-pill__label" id="step3Label">Год выпуска</span>
+              </button>
+            </div>
+
+            <button type="button" class="reset-btn" id="resetConfigBtn" hidden>
+              Сбросить выбор
+            </button>
+          </div>
+
+          <div class="configurator__progress">
+            <div class="configurator__progress-bar" id="configProgressBar" style="width: 33.33%"></div>
+          </div>
+
+          <!-- Step Panels -->
+          <div class="configurator__body">
+            <!-- Step 1: Brand -->
+            <div class="step-panel is-active" id="panelStep1">
+              <p class="step-panel__prompt">Шаг 1. Выберите марку вашего автомобиля</p>
+              <div class="options-grid" id="brandGrid"></div>
+            </div>
+
+            <!-- Step 2: Model -->
+            <div class="step-panel" id="panelStep2">
+              <p class="step-panel__prompt">Шаг 2. Выберите модель <span id="selectedBrandText" class="text-accent"></span></p>
+              <div class="options-grid" id="modelGrid"></div>
+            </div>
+
+            <!-- Step 3: Year -->
+            <div class="step-panel" id="panelStep3">
+              <p class="step-panel__prompt">Шаг 3. Выберите год выпуска <span id="selectedModelText" class="text-accent"></span></p>
+              <div class="options-grid options-grid--years" id="yearGrid"></div>
+            </div>
+          </div>
+
+          <!-- Results Area -->
+          <div class="configurator__results" id="configResults" hidden>
+            <div class="results-header">
+              <div>
+                <span class="mono-label">ДОСТУПНЫЕ РЕШЕНИЯ</span>
+                <h3 class="results-header__title" id="resultsCarTitle"></h3>
+              </div>
+              <span class="results-header__count" id="resultsCount"></span>
+            </div>
+            <div class="results-grid" id="resultsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section section--light" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label mono-label--dark">03 // ПОРТФОЛИО</span>
+            <h2 class="section-title">Выполненные проекты</h2>
+          </div>
+          <div class="gallery-filters" role="group" aria-label="Фильтр галереи">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все работы</button>
+            <button type="button" class="filter-btn" data-filter="headunit">Магнитолы</button>
+            <button type="button" class="filter-btn" data-filter="steering">Рули</button>
+            <button type="button" class="filter-btn" data-filter="camera">Камеры 360°</button>
+            <button type="button" class="filter-btn" data-filter="process">Процесс</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="gallery-card gallery-card--wide reveal" data-category="headunit" data-title="Штатная интеграция Android QLED 2K" data-desc="Полное сохранение штатных функций, беспроводной CarPlay и вывод климат-контроля на экран.">
+            <div class="gallery-card__img-wrap">
+              <img src="assets/images/android-headunit.jpg" alt="Установка широкоформатной Android-магнитолы в салоне" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__caption">
+              <span class="gallery-card__cat">Магнитолы</span>
+              <h3 class="gallery-card__title">Штатная интеграция Android QLED 2K</h3>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card--wide reveal" data-category="steering" data-title="Кастомный руль с карбоном и алькантарой" data-desc="Анатомическая геометрия, матовый карбон, перфорированная кожа и подключение всех штатных кнопок.">
+            <div class="gallery-card__img-wrap">
+              <img src="assets/images/custom-steering.jpg" alt="Кастомный руль с карбоном и перфорированной кожей" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__caption">
+              <span class="gallery-card__cat">Рули</span>
+              <h3 class="gallery-card__title">Анатомический руль Carbon & Alcantara</h3>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="camera" data-title="Система кругового обзора 360° HD" data-desc="Четыре широкоугольные камеры с калибровкой в 3D-режиме и динамической траекторией парковки.">
+            <div class="gallery-card__img-wrap">
+              <img src="assets/images/camera-360.jpg" alt="Система кругового обзора 360 градусов на экране автомобиля" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__caption">
+              <span class="gallery-card__cat">Камеры 360°</span>
+              <h3 class="gallery-card__title">Круговой обзор 360° с 3D-проекцией</h3>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="process" data-title="Чистый монтаж Pin-to-Pin" data-desc="Аккуратная укладка проводки в антискрип-ленту, подключение в штатные разъемы без скруток.">
+            <div class="gallery-card__img-wrap">
+              <img src="assets/images/installation-process.jpg" alt="Процесс аккуратной установки автоэлектроники в студии MSTF Tuning" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__caption">
+              <span class="gallery-card__cat">Процесс</span>
+              <h3 class="gallery-card__title">Монтаж уровня OEM+ в студии</h3>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card reveal" data-category="headunit" data-title="Контурная подсветка и цифровая приборка" data-desc="Индивидуальная настройка контурного освещения салона и модернизация мультимедийной зоны.">
+            <div class="gallery-card__img-wrap">
+              <img src="assets/images/ambient-retrofit.jpg" alt="Контурная подсветка салона и цифровая приборная панель" loading="lazy">
+            </div>
+            <figcaption class="gallery-card__caption">
+              <span class="gallery-card__cat">Дооснащение</span>
+              <h3 class="gallery-card__title">Ambient Light & Digital Cockpit</h3>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Advantages Section -->
+    <section class="section section--light section--bordered" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-grid__lead reveal">
+            <span class="mono-label mono-label--dark">04 // О СТУДИИ</span>
+            <h2 class="section-title">Точность в деталях,<br>без компромиссов</h2>
+            <p class="about-lead-text">
+              В MSTF Tuning мы подходим к дооснащению как к инженерной задаче. Никаких случайных решений и неаккуратной проводки — только проверенное оборудование, точная калибровка и уважение к заводской архитектуре автомобиля.
+            </p>
+            <div class="about-rating">
+              <div class="about-rating__score">4.3</div>
+              <div class="about-rating__info">
+                <strong>Оценка клиентов на Яндекс Картах</strong>
+                <span>Махачкала · Район Северного поста ГАИ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar reveal">
+              <span class="pillar__index">01</span>
+              <h3 class="pillar__title">Индивидуальный подбор</h3>
+              <p class="pillar__text">Учитываем год выпуска, тип штатной аудиосистемы и комплектацию, чтобы все блоки и кнопки работали как с завода.</p>
+            </div>
+            <div class="pillar reveal">
+              <span class="pillar__index">02</span>
+              <h3 class="pillar__title">Качество монтажа</h3>
+              <p class="pillar__text">Используем переходные колодки Pin-to-Pin, термоусадку и антискрип. Салон остается тихим, без зазоров и следов разбора.</p>
+            </div>
+            <div class="pillar reveal">
+              <span class="pillar__index">03</span>
+              <h3 class="pillar__title">Гарантия на работы</h3>
+              <p class="pillar__text">Тестируем каждую функцию перед выдачей автомобиля и остаемся на связи для поддержки и обновлений.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Contacts -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__info reveal">
+          <span class="mono-label">05 // КОНТАКТЫ</span>
+          <h2 class="footer__title">Ждем вас в студии<br>MSTF Tuning</h2>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-item__label">Адрес</span>
+              <p class="contact-item__value">г. Махачкала, просп. Али-Гаджи Акушинского, 427<br><span class="contact-item__note">Район Северного поста ГАИ</span></p>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Телефон и WhatsApp</span>
+              <a href="tel:+79364443343" class="contact-item__value contact-item__link">+7 (936) 444-33-43</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Режим работы</span>
+              <p class="contact-item__value">Ежедневно, 09:00 – 20:00</p>
+            </div>
+          </div>
+
+          <div class="footer__socials">
+            <a href="https://wa.me/79364443343?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20MSTF%20Tuning." target="_blank" rel="noopener noreferrer" class="btn btn--primary magnetic">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/mstf.tuning/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <span>@mstf.tuning</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__map-wrap reveal">
+          <div class="map-frame">
+            <div class="map-fallback">
+              <span class="mono-label">42.999° N · 47.469° E</span>
+              <p class="map-fallback__addr">г. Махачкала, просп. Али-Гаджи Акушинского, 427</p>
+              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%90%D0%BB%D0%B8-%D0%93%D0%B0%D0%B4%D0%B6%D0%B8%20%D0%90%D0%BA%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20427" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Открыть карту ↗</a>
+            </div>
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%90%D0%BB%D0%B8-%D0%93%D0%B0%D0%B4%D0%B6%D0%B8%20%D0%90%D0%BA%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20427&z=16"
+              title="Карта проезда MSTF Tuning, Махачкала"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="map-links">
+            <a href="https://yandex.ru/maps/?text=%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%90%D0%BB%D0%B8-%D0%93%D0%B0%D0%B4%D0%B6%D0%B8%20%D0%90%D0%BA%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20427" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a>
+            <a href="https://2gis.ru/mahachkala/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%90%D0%BB%D0%B8-%D0%93%D0%B0%D0%B4%D0%B6%D0%B8%20%D0%90%D0%BA%D1%83%D1%88%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20427" target="_blank" rel="noopener noreferrer">Построить маршрут в 2ГИС ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 MSTF Tuning · Махачкала</span>
+        <span class="mono-label">OEM+ RETROFIT &amp; TUNING STUDIO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр фотографии">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть">✕</button>
+    <div class="lightbox__content">
+      <img src="" alt="" id="lightboxImg" class="lightbox__img">
+      <div class="lightbox__info">
+        <div>
+          <h3 id="lightboxTitle" class="lightbox__title"></h3>
+          <p id="lightboxDesc" class="lightbox__desc"></p>
+        </div>
+        <a href="#" id="lightboxWa" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Узнать цену в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

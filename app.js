@@ -1,0 +1,538 @@
+(() => {
+  'use strict';
+
+  const WHATSAPP_NUMBER = '79364443343';
+
+  // --- Concept 1: Ignition Sequence (Cockpit Wake-Up) ---
+  setTimeout(() => {
+    document.body.classList.add('is-loaded');
+  }, 480);
+
+  // --- Concept 2: Interactive Before / After Split Slider ---
+  const portalFrame = document.getElementById('portalFrame');
+  const splitBefore = document.getElementById('splitBefore');
+  const splitDivider = document.getElementById('splitDivider');
+  let splitPct = 52;
+  let isDraggingSplit = false;
+
+  function setSplit(pct) {
+    splitPct = Math.max(8, Math.min(92, pct));
+    if (splitBefore) splitBefore.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+    if (splitDivider) {
+      splitDivider.style.left = `${splitPct}%`;
+      splitDivider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+    }
+  }
+
+  function updateSplitFromClientX(clientX) {
+    if (!portalFrame) return;
+    const rect = portalFrame.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSplit(pct);
+  }
+
+  if (splitDivider && portalFrame) {
+    splitDivider.addEventListener('pointerdown', (e) => {
+      isDraggingSplit = true;
+      splitDivider.setPointerCapture(e.pointerId);
+      updateSplitFromClientX(e.clientX);
+    });
+    splitDivider.addEventListener('pointermove', (e) => {
+      if (isDraggingSplit) updateSplitFromClientX(e.clientX);
+    });
+    splitDivider.addEventListener('pointerup', () => {
+      isDraggingSplit = false;
+    });
+    splitDivider.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') setSplit(splitPct - 4);
+      if (e.key === 'ArrowRight') setSplit(splitPct + 4);
+    });
+  }
+
+  // --- Concept 3: Slow-Mo Showreel Toggle ---
+  const showreelToggleBtn = document.getElementById('showreelToggleBtn');
+  if (showreelToggleBtn && portalFrame) {
+    showreelToggleBtn.addEventListener('click', () => {
+      const paused = portalFrame.classList.toggle('is-showreel-paused');
+      const label = showreelToggleBtn.querySelector('span:last-child');
+      if (label) label.textContent = paused ? 'SHOWREEL: PAUSED' : 'SHOWREEL: ON';
+    });
+  }
+
+  // --- Concept 4: HUD Hotspots (Click/Tap support) ---
+  const hotspots = document.querySelectorAll('.hotspot');
+  hotspots.forEach((spot) => {
+    const dot = spot.querySelector('.hotspot__dot');
+    if (dot) {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasOpen = spot.classList.contains('is-open');
+        hotspots.forEach((s) => s.classList.remove('is-open'));
+        if (!wasOpen) spot.classList.add('is-open');
+      });
+    }
+  });
+  document.addEventListener('click', () => {
+    hotspots.forEach((s) => s.classList.remove('is-open'));
+  });
+
+  // --- Hero Studio Softbox Spotlight ---
+  const heroSpotlight = document.getElementById('heroSpotlight');
+  if (portalFrame && heroSpotlight && window.matchMedia('(pointer: fine)').matches) {
+    portalFrame.addEventListener('mousemove', (e) => {
+      const rect = portalFrame.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      heroSpotlight.style.setProperty('--mx', `${x}%`);
+      heroSpotlight.style.setProperty('--my', `${y}%`);
+    });
+  }
+
+  // --- Floating Service Image Preview (Desktop) ---
+  const servicePreview = document.getElementById('servicePreview');
+  const servicePreviewImg = document.getElementById('servicePreviewImg');
+  const serviceRows = document.querySelectorAll('.service-row[data-img]');
+
+  if (servicePreview && servicePreviewImg && window.matchMedia('(pointer: fine)').matches) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let isHoveringService = false;
+
+    function animatePreview() {
+      if (isHoveringService) {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+        servicePreview.style.left = `${currentX}px`;
+        servicePreview.style.top = `${currentY}px`;
+      }
+      requestAnimationFrame(animatePreview);
+    }
+    requestAnimationFrame(animatePreview);
+
+    serviceRows.forEach((row) => {
+      row.addEventListener('mouseenter', (e) => {
+        const imgSrc = row.getAttribute('data-img');
+        if (imgSrc) {
+          servicePreviewImg.src = imgSrc;
+          targetX = e.clientX + 40;
+          targetY = e.clientY - 20;
+          currentX = targetX;
+          currentY = targetY;
+          isHoveringService = true;
+          servicePreview.classList.add('is-visible');
+        }
+      });
+      row.addEventListener('mousemove', (e) => {
+        targetX = e.clientX + 40;
+        targetY = e.clientY - 20;
+      });
+      row.addEventListener('mouseleave', () => {
+        isHoveringService = false;
+        servicePreview.classList.remove('is-visible');
+      });
+    });
+  }
+
+  // --- Car Catalog Data ---
+  const CAR_DATA = {
+    'Toyota': ['Camry', 'Land Cruiser 300', 'Land Cruiser 200', 'Land Cruiser Prado', 'RAV4', 'Corolla'],
+    'Mercedes-Benz': ['E-Class', 'C-Class', 'S-Class', 'GLE', 'GLS', 'G-Class'],
+    'BMW': ['5 Series', '3 Series', 'X5', 'X6', 'X7'],
+    'Lexus': ['LX 570 / 600', 'RX', 'ES', 'GX'],
+    'Kia': ['K5', 'Optima', 'Sportage', 'Sorento', 'Rio'],
+    'Hyundai': ['Sonata', 'Solaris', 'Elantra', 'Tucson', 'Santa Fe'],
+    'Volkswagen': ['Tiguan', 'Touareg', 'Passat', 'Polo'],
+    'Lada': ['Vesta', 'Priora', 'Granta', 'Niva Travel / Legend'],
+    'Другая марка': ['Универсальный подбор']
+  };
+
+  const YEARS = ['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2010–2014'];
+
+  const SERVICES_CATALOG = [
+    {
+      id: 'android-qled',
+      category: 'Мультимедиа',
+      title: 'Штатная Android-магнитола QLED 2K',
+      desc: 'Быстрый 8-ядерный процессор, беспроводной Apple CarPlay / Android Auto, штатная рамка и проводка Pin-to-Pin.',
+      price: 'от 24 000 ₽',
+      image: 'assets/images/android-headunit.jpg'
+    },
+    {
+      id: 'camera-360',
+      category: 'Безопасность',
+      title: 'Система кругового обзора 360° HD',
+      desc: '4 широкоугольные камеры Sony, 3D-проекция автомобиля на экране, калибровка по матам и динамические линии.',
+      price: 'от 28 000 ₽',
+      image: 'assets/images/camera-360.jpg'
+    },
+    {
+      id: 'custom-steering',
+      category: 'Интерьер',
+      title: 'Кастомный руль Carbon & Alcantara',
+      desc: 'Анатомический профиль, матовый или кованый карбон, перфорированная кожа, сохранение и адаптация всех кнопок.',
+      price: 'от 35 000 ₽',
+      image: 'assets/images/custom-steering.jpg'
+    },
+    {
+      id: 'ambient-light',
+      category: 'Освещение',
+      title: 'Контурная подсветка салона Ambient',
+      desc: 'Многозонная RGB-подсветка торпедо, дверей и зоны ног с управлением со смартфона или штатного меню.',
+      price: 'от 18 000 ₽',
+      image: 'assets/images/ambient-retrofit.jpg'
+    },
+    {
+      id: 'oem-package',
+      category: 'Под ключ',
+      title: 'Комплексное дооснащение салона OEM+',
+      desc: 'Индивидуальная сборка: Android-экран + камера 360° + кастомный руль с установкой и настройкой за один визит.',
+      price: 'от 65 000 ₽',
+      image: 'assets/images/hero-interior.jpg'
+    },
+    {
+      id: 'oem-electric',
+      category: 'Автоэлектрика',
+      title: 'Автоэлектрика, чип-тюнинг и монтаж Pin-to-Pin',
+      desc: 'Активация скрытых опций, подключение видеорегистраторов скрытого монтажа, диагностика и чип-тюнинг.',
+      price: 'от 5 000 ₽',
+      image: 'assets/images/installation-process.jpg'
+    }
+  ];
+
+  // --- Helpers ---
+  function buildWhatsAppUrl(message) {
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  // --- Header Scroll & Concept 5: Editorial Portal Scroll-Zoom ---
+  const header = document.getElementById('header');
+  let ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (header) {
+          header.classList.toggle('is-scrolled', y > 40);
+        }
+        if (portalFrame) {
+          const progress = Math.min(Math.max(y / 340, 0), 1);
+          const scale = 1 + progress * 0.055;
+          const radius = Math.max(0, 6 - progress * 6);
+          portalFrame.style.transform = `scale(${scale.toFixed(4)})`;
+          portalFrame.style.borderRadius = `${radius.toFixed(1)}px`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // --- Reveal on Scroll ---
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min((idx % 4) * 70, 210)}ms`;
+      observer.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // --- Custom Cursor & Magnetic Buttons (Desktop) ---
+  const cursorDot = document.querySelector('.cursor-dot');
+  if (cursorDot && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', (e) => {
+      cursorDot.classList.add('is-active');
+      cursorDot.style.left = `${e.clientX}px`;
+      cursorDot.style.top = `${e.clientY}px`;
+    });
+
+    document.querySelectorAll('a, button, .gallery-card').forEach((el) => {
+      el.addEventListener('mouseenter', () => cursorDot.classList.add('is-hovering'));
+      el.addEventListener('mouseleave', () => cursorDot.classList.remove('is-hovering'));
+    });
+
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // --- Mobile Drawer ---
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  function toggleDrawer(force) {
+    const isOpen = typeof force === 'boolean' ? force : !mobileDrawer.classList.contains('is-open');
+    mobileDrawer.classList.toggle('is-open', isOpen);
+    burgerBtn.classList.toggle('is-open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  if (burgerBtn && mobileDrawer) {
+    burgerBtn.addEventListener('click', () => toggleDrawer());
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => toggleDrawer(false));
+    });
+  }
+
+  // --- 3-Step Configurator ---
+  const state = {
+    step: 1,
+    brand: null,
+    model: null,
+    year: null
+  };
+
+  const brandGrid = document.getElementById('brandGrid');
+  const modelGrid = document.getElementById('modelGrid');
+  const yearGrid = document.getElementById('yearGrid');
+  const stepPills = document.querySelectorAll('.step-pill');
+  const stepPanels = {
+    1: document.getElementById('panelStep1'),
+    2: document.getElementById('panelStep2'),
+    3: document.getElementById('panelStep3')
+  };
+  const stepLabels = {
+    1: document.getElementById('step1Label'),
+    2: document.getElementById('step2Label'),
+    3: document.getElementById('step3Label')
+  };
+  const progressBar = document.getElementById('configProgressBar');
+  const resetBtn = document.getElementById('resetConfigBtn');
+  const selectedBrandText = document.getElementById('selectedBrandText');
+  const selectedModelText = document.getElementById('selectedModelText');
+  const configResults = document.getElementById('configResults');
+  const resultsCarTitle = document.getElementById('resultsCarTitle');
+  const resultsCount = document.getElementById('resultsCount');
+  const resultsGrid = document.getElementById('resultsGrid');
+
+  function renderBrands() {
+    brandGrid.innerHTML = '';
+    Object.keys(CAR_DATA).forEach((brand) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `option-btn ${state.brand === brand ? 'is-selected' : ''}`;
+      btn.innerHTML = `<span>${brand}</span><span class="option-btn__arrow">→</span>`;
+      btn.addEventListener('click', () => selectBrand(brand));
+      brandGrid.appendChild(btn);
+    });
+  }
+
+  function renderModels() {
+    modelGrid.innerHTML = '';
+    const models = CAR_DATA[state.brand] || [];
+    models.forEach((model) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `option-btn ${state.model === model ? 'is-selected' : ''}`;
+      btn.innerHTML = `<span>${model}</span><span class="option-btn__arrow">→</span>`;
+      btn.addEventListener('click', () => selectModel(model));
+      modelGrid.appendChild(btn);
+    });
+  }
+
+  function renderYears() {
+    yearGrid.innerHTML = '';
+    YEARS.forEach((year) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `option-btn ${state.year === year ? 'is-selected' : ''}`;
+      btn.innerHTML = `<span>${year}</span><span class="option-btn__arrow">→</span>`;
+      btn.addEventListener('click', () => selectYear(year));
+      yearGrid.appendChild(btn);
+    });
+  }
+
+  function goToStep(stepNum) {
+    state.step = stepNum;
+    Object.values(stepPanels).forEach((p) => p.classList.remove('is-active'));
+    stepPanels[stepNum].classList.add('is-active');
+
+    stepPills.forEach((pill) => {
+      const pStep = Number(pill.dataset.step);
+      pill.classList.toggle('is-active', pStep === stepNum);
+      pill.classList.toggle('is-done', pStep < stepNum);
+      if (pStep === 1) pill.disabled = false;
+      if (pStep === 2) pill.disabled = !state.brand;
+      if (pStep === 3) pill.disabled = !state.model;
+    });
+
+    progressBar.style.width = `${(stepNum / 3) * 100}%`;
+    resetBtn.hidden = !state.brand;
+  }
+
+  function selectBrand(brand) {
+    state.brand = brand;
+    state.model = null;
+    state.year = null;
+    stepLabels[1].textContent = brand;
+    stepLabels[2].textContent = 'Модель';
+    stepLabels[3].textContent = 'Год выпуска';
+    selectedBrandText.textContent = `(${brand})`;
+    configResults.hidden = true;
+    renderBrands();
+    renderModels();
+    goToStep(2);
+  }
+
+  function selectModel(model) {
+    state.model = model;
+    state.year = null;
+    stepLabels[2].textContent = model;
+    stepLabels[3].textContent = 'Год выпуска';
+    selectedModelText.textContent = `(${state.brand} ${model})`;
+    configResults.hidden = true;
+    renderModels();
+    renderYears();
+    goToStep(3);
+  }
+
+  function selectYear(year) {
+    state.year = year;
+    stepLabels[3].textContent = year;
+    renderYears();
+    renderResults();
+  }
+
+  function renderResults() {
+    resultsCarTitle.textContent = `${state.brand} ${state.model}, ${state.year}`;
+    resultsCount.textContent = `${SERVICES_CATALOG.length} совместимых решений`;
+    resultsGrid.innerHTML = '';
+
+    SERVICES_CATALOG.forEach((item) => {
+      const waText = `Здравствуйте! Хочу узнать подробнее про ${item.title} для ${state.brand} ${state.model}, ${state.year}`;
+      const waHref = buildWhatsAppUrl(waText);
+
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-card__media">
+          <img src="${item.image}" alt="${item.title}" loading="lazy">
+        </div>
+        <div class="product-card__body">
+          <span class="product-card__cat">${item.category}</span>
+          <h4 class="product-card__title">${item.title}</h4>
+          <p class="product-card__desc">${item.desc}</p>
+          <div class="product-card__footer">
+            <span class="product-card__price">${item.price}</span>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="wa-btn">
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      `;
+      resultsGrid.appendChild(card);
+    });
+
+    configResults.hidden = false;
+    setTimeout(() => {
+      configResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 80);
+  }
+
+  stepPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const targetStep = Number(pill.dataset.step);
+      if (!pill.disabled) goToStep(targetStep);
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.brand = null;
+    state.model = null;
+    state.year = null;
+    stepLabels[1].textContent = 'Марка';
+    stepLabels[2].textContent = 'Модель';
+    stepLabels[3].textContent = 'Год выпуска';
+    configResults.hidden = true;
+    renderBrands();
+    goToStep(1);
+  });
+
+  renderBrands();
+  goToStep(1);
+
+  // --- Gallery Filters & Lightbox ---
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryCards = document.querySelectorAll('.gallery-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      galleryCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxWa = document.getElementById('lightboxWa');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    const title = card.dataset.title || '';
+    const desc = card.dataset.desc || '';
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxTitle.textContent = title;
+    lightboxDesc.textContent = desc;
+    lightboxWa.href = buildWhatsAppUrl(`Здравствуйте! Интересует услуга: ${title}. Подскажите стоимость и сроки.`);
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  galleryCards.forEach((card) => {
+    card.addEventListener('click', () => openLightbox(card));
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      closeLightbox();
+    }
+  });
+})();
