@@ -31,6 +31,50 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Impeccable Browser Surfaces: Selection, Focus, Scrollbar */
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 250;
+  pointer-events: none;
+  will-change: transform;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-dark);
@@ -376,8 +420,15 @@ button {
   padding: 15px 28px;
   font-size: 0.92rem;
   font-weight: 500;
-  border-radius: 4px;
-  transition: background-color 0.28s var(--ease-expo), border-color 0.28s ease, color 0.28s ease, transform 0.28s var(--ease-expo);
+  border-radius: 6px;
+  transition: background-color 0.22s var(--ease-expo), border-color 0.22s ease, color 0.22s ease, transform 0.18s var(--ease-expo);
+}
+
+.btn:active,
+.option-btn:active,
+.filter-btn:active,
+.wa-btn:active {
+  transform: scale(0.97);
 }
 
 .btn--primary {
@@ -460,8 +511,9 @@ button {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.3vw, 3.75rem);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: #FFFFFF;
 }
 
@@ -949,7 +1001,8 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
   font-size: clamp(1.7rem, 3vw, 2.5rem);
   font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: var(--text-dark);
 }
 
@@ -1269,15 +1322,25 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-dark);
-  border-radius: 4px;
+  border-radius: 14px;
   background: var(--bg-dark);
   overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.35s var(--ease-expo);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: cardStaggerIn 0.45s var(--ease-expo) forwards;
+  transition: border-color 0.28s ease, transform 0.28s var(--ease-expo);
+}
+
+@keyframes cardStaggerIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .product-card:hover {
   border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .product-card__media {
@@ -1294,7 +1357,7 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
 }
 
 .product-card:hover .product-card__media img {
-  transform: scale(1.04);
+  transform: scale(1.025);
 }
 
 .product-card__body {
@@ -1339,6 +1402,7 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
 
 .product-card__price {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.88rem;
   font-weight: 500;
   color: #FFFFFF;
@@ -1647,7 +1711,7 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
 }
 
 .gallery-card:hover .gallery-card__img-wrap img {
-  transform: scale(1.04);
+  transform: scale(1.025);
 }
 
 .gallery-card__cat {
@@ -2112,5 +2176,26 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
   }
   .service-row__meta {
     grid-column: 1;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion (animate skill) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .hero-anim,
+  .line-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ignition-veil {
+    display: none !important;
   }
 }

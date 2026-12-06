@@ -12,13 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
-  <!-- Floating Service Image Preview (Desktop) -->
-  <div class="service-preview" id="servicePreview" aria-hidden="true">
-    <img src="" alt="" id="servicePreviewImg">
-  </div>
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Custom subtle cursor ring (desktop only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
@@ -29,7 +27,6 @@
       <a href="#hero" class="brand" aria-label="MSTF Tuning — на главную">
         <span class="brand__mark">MSTF</span>
         <span class="brand__sub">TUNING</span>
-        <span class="brand__code">MKX // 05</span>
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
@@ -185,23 +182,6 @@
           </div>
 
           <div class="hero__spotlight" id="heroSpotlight"></div>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="hero__specs hero-anim">
-          <div class="hero__spec-item">
-            <span class="hero__spec-val">Pin-to-Pin</span>
-            <span class="hero__spec-label">Штатное подключение</span>
-          </div>
-          <div class="hero__spec-item">
-            <span class="hero__spec-val">Любые авто</span>
-            <span class="hero__spec-label">От Lada до Mercedes-Benz</span>
-          </div>
-          <div class="hero__spec-item">
-            <span class="hero__spec-val">4.3 ★</span>
-            <span class="hero__spec-label">Рейтинг на Яндекс Картах</span>
-          </div>
         </div>
       </div>
     </section>
@@ -580,6 +560,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

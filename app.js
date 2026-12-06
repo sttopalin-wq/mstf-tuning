@@ -218,8 +218,9 @@
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
-  // --- Header Scroll & Concept 5: Editorial Portal Scroll-Zoom ---
+  // --- Header Scroll, Progress Hairline & Concept 5: Editorial Portal Scroll-Zoom ---
   const header = document.getElementById('header');
+  const scrollProgress = document.getElementById('scrollProgress');
   let ticking = false;
 
   function onScroll() {
@@ -228,6 +229,11 @@
         const y = window.scrollY;
         if (header) {
           header.classList.toggle('is-scrolled', y > 40);
+        }
+        if (scrollProgress) {
+          const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const ratio = Math.min(Math.max(y / maxScroll, 0), 1);
+          scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
         if (portalFrame) {
           const progress = Math.min(Math.max(y / 340, 0), 1);
@@ -474,12 +480,13 @@
     resultsCount.textContent = `${SERVICES_CATALOG.length} совместимых решений`;
     resultsGrid.innerHTML = '';
 
-    SERVICES_CATALOG.forEach((item) => {
+    SERVICES_CATALOG.forEach((item, idx) => {
       const waText = `Здравствуйте! Хочу узнать подробнее про ${item.title} для ${state.brand} ${state.model}, ${state.year}`;
       const waHref = buildWhatsAppUrl(waText);
 
       const card = document.createElement('article');
       card.className = 'product-card';
+      card.style.animationDelay = `${idx * 55}ms`;
       card.innerHTML = `
         <div class="product-card__media">
           <img src="${item.image}" alt="${item.title}" loading="lazy">
