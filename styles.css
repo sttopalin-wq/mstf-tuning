@@ -1629,7 +1629,11 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
   z-index: 2;
   width: 100%;
   height: 100%;
-  background: transparent;
+  background: #111317;
+}
+
+.studio-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(1.08) saturate(0.65);
 }
 
 .studio-map .leaflet-control-attribution {

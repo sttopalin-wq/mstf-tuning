@@ -565,12 +565,11 @@
       scrollWheelZoom: false
     });
 
-    const darkTiles = window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
+    const osmTiles = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+      attribution: '&copy; OpenStreetMap contributors'
     });
-    darkTiles.addTo(map);
+    osmTiles.addTo(map);
 
     const pinIcon = window.L.divIcon({
       className: 'mstf-pin',
