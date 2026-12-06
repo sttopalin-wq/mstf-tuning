@@ -590,272 +590,165 @@ body.is-loaded .ignition-veil {
   pointer-events: none;
 }
 
-/* Concept 3: Slow-Mo Showreel Layer */
-.showreel-layer {
+/* 360° Interior Turntable */
+.portal-frame--turntable {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.portal-frame--turntable:active {
+  cursor: grabbing;
+}
+
+.turntable-viewport {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 
-.portal-img {
+.turntable-frame {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.38s var(--ease-expo);
   pointer-events: none;
+  will-change: opacity, transform;
 }
 
-.portal-img--after {
-  filter: brightness(0.95) contrast(1.06) saturate(1.08);
-  animation: slowMoShowreel 16s ease-in-out infinite alternate;
+.turntable-frame.is-active {
+  opacity: 1;
 }
 
-.portal-frame.is-showreel-paused .portal-img--after,
-.portal-frame.is-showreel-paused .portal-img--before {
-  animation-play-state: paused;
-}
-
-@keyframes slowMoShowreel {
-  0% { transform: scale(1.01) translate3d(0, 0, 0); }
-  50% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
-  100% { transform: scale(1.04) translate3d(1%, 0.5%, 0); }
-}
-
-/* Concept 2: Interactive Before / After Split */
-.split-before {
+.turntable-vignette {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  clip-path: inset(0 48% 0 0);
-}
-
-.portal-img--before {
-  filter: grayscale(0.92) brightness(0.58) contrast(0.92);
-  animation: slowMoShowreel 16s ease-in-out infinite alternate;
-}
-
-.split-badge {
-  position: absolute;
-  bottom: 20px;
-  z-index: 5;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  padding: 5px 10px;
-  border-radius: 3px;
-  background: rgba(10, 11, 13, 0.72);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.85);
+  z-index: 3;
   pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 11, 13, 0.45) 0%,
+    rgba(10, 11, 13, 0) 25%,
+    rgba(10, 11, 13, 0) 68%,
+    rgba(10, 11, 13, 0.78) 100%
+  );
 }
 
-.split-badge--before {
-  left: 20px;
-}
-
-.split-badge--after {
-  right: 20px;
-}
-
-.split-divider {
+.turntable-hud {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 52%;
-  z-index: 6;
-  width: 2px;
-  transform: translateX(-50%);
-  cursor: ew-resize;
-  touch-action: none;
-}
-
-.split-divider__line {
-  width: 1px;
-  height: 100%;
-  margin: 0 auto;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
-}
-
-.split-divider__handle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(10, 11, 13, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(8px);
+  inset: 0;
+  z-index: 8;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.split-divider:hover .split-divider__handle {
-  transform: translate(-50%, -50%) scale(1.08);
-  border-color: var(--accent);
-}
-
-/* Concept 4: Digital HUD Grid & Interactive Hotspots */
-.hud-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 7;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px;
   pointer-events: none;
 }
 
-.hud-corner {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: rgba(255, 255, 255, 0.38);
-  border-style: solid;
-  border-width: 0;
-}
-
-.hud-corner--tl { top: 14px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
-.hud-corner--tr { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
-.hud-corner--bl { bottom: 14px; left: 14px; border-bottom-width: 1px; border-left-width: 1px; }
-.hud-corner--br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
-
-.hud-telemetry {
-  position: absolute;
-  top: 18px;
-  left: 36px;
-  right: 36px;
+.turntable-hud__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
-.hud-mode-btn {
-  pointer-events: auto;
+.turntable-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 11px;
-  border-radius: 3px;
+  padding: 6px 12px;
+  border-radius: 999px;
   background: rgba(10, 11, 13, 0.72);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   color: #FFFFFF;
-  transition: border-color 0.2s ease;
 }
 
-.hud-mode-btn:hover {
-  border-color: var(--accent);
-}
-
-.hud-mode-dot {
+.turntable-badge__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
 }
 
-.hotspot {
-  position: absolute;
-  pointer-events: auto;
-  transform: translate(-50%, -50%);
-  z-index: 8;
+.turntable-hint {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 11, 13, 0.62);
+  backdrop-filter: blur(8px);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.hotspot__dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(10, 11, 13, 0.75);
-  border: 1.5px solid #FFFFFF;
+.turntable-hud__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.turntable-angles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.turntable-angle {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(10, 11, 13, 0.68);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s var(--ease-expo);
+}
+
+.turntable-angle:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.turntable-angle:active {
+  transform: scale(0.96);
+}
+
+.turntable-angle.is-active {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--text-dark);
+}
+
+.turntable-track {
+  width: 100%;
+  max-width: 420px;
+  height: 2px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
   position: relative;
-  transition: transform 0.25s var(--ease-expo), border-color 0.25s ease;
 }
 
-.hotspot__dot::after {
-  content: '';
+.turntable-needle {
   position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid rgba(37, 99, 235, 0.6);
-  animation: hotspotPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes hotspotPing {
-  0% { transform: scale(0.8); opacity: 0.9; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-.hotspot:hover .hotspot__dot,
-.hotspot.is-open .hotspot__dot {
-  transform: scale(1.15);
-  border-color: var(--accent);
-}
-
-.hotspot__card {
-  position: absolute;
-  bottom: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  width: 230px;
-  padding: 14px 16px;
-  background: rgba(10, 11, 13, 0.92);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.28s var(--ease-expo), transform 0.28s var(--ease-expo);
-  z-index: 20;
-}
-
-.hotspot:hover .hotspot__card,
-.hotspot.is-open .hotspot__card {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
-}
-
-.hotspot__tag {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.hotspot__card strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  color: #FFFFFF;
-  margin-bottom: 4px;
-}
-
-.hotspot__card p {
-  font-size: 0.78rem;
-  color: var(--text-muted-light);
-  line-height: 1.45;
-  margin-bottom: 8px;
-}
-
-.hotspot__card a {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: #FFFFFF;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  top: 0;
+  left: 0;
+  width: 20%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  will-change: transform;
 }
 
 .hero__spotlight {

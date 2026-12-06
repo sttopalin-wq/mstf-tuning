@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <!-- Scroll Progress Hairline -->
@@ -103,9 +103,9 @@
         </div>
       </div>
 
-      <!-- Concept 5: Editorial Portal that expands on scroll -->
+      <!-- Concept 5: Editorial Portal with 360° Interior Turntable -->
       <div class="portal-stage" id="portalStage">
-        <div class="portal-frame" id="portalFrame">
+        <div class="portal-frame portal-frame--turntable" id="portalFrame" tabindex="0" aria-label="Интерактивный осмотр салона на 360 градусов">
           <!-- Concept 1: Ignition Darkness Overlay -->
           <div class="ignition-veil" id="ignitionVeil" aria-hidden="true">
             <div class="ignition-veil__hud">
@@ -113,70 +113,37 @@
             </div>
           </div>
 
-          <!-- Concept 3: Slow-Mo Showreel / Ambient Motion Layer -->
-          <div class="showreel-layer" id="showreelLayer">
-            <!-- After (OEM+ MSTF Tuning) -->
-            <img src="assets/images/hero-interior.jpg" alt="Дооснащенный салон автомобиля MSTF Tuning" class="portal-img portal-img--after" id="heroParallax">
+          <!-- 360° Multi-Angle Cabin Turntable -->
+          <div class="turntable-viewport" id="turntableViewport">
+            <img src="assets/images/hero-interior.jpg" alt="Общий вид дооснащенного салона" class="turntable-frame is-active" data-angle="0">
+            <img src="assets/images/custom-steering.jpg" alt="Кастомный руль Carbon и анатомия" class="turntable-frame" data-angle="1">
+            <img src="assets/images/android-headunit.jpg" alt="Центральная консоль с Android QLED 2K" class="turntable-frame" data-angle="2">
+            <img src="assets/images/camera-360.jpg" alt="Система кругового обзора 360° на экране" class="turntable-frame" data-angle="3">
+            <img src="assets/images/ambient-retrofit.jpg" alt="Панорама салона с контурной подсветкой Ambient" class="turntable-frame" data-angle="4">
           </div>
 
-          <!-- Concept 2: Interactive Before / After Split -->
-          <div class="split-before" id="splitBefore">
-            <img src="assets/images/hero-interior.jpg" alt="Базовый салон до тюнинга" class="portal-img portal-img--before">
-            <span class="split-badge split-badge--before">STOCK // ДО</span>
-          </div>
-          <span class="split-badge split-badge--after">OEM+ // ПОСЛЕ</span>
+          <div class="turntable-vignette" aria-hidden="true"></div>
 
-          <div class="split-divider" id="splitDivider" role="slider" aria-label="Сравнение до и после тюнинга" aria-valuemin="10" aria-valuemax="90" aria-valuenow="52" tabindex="0">
-            <div class="split-divider__line"></div>
-            <div class="split-divider__handle">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </div>
-          </div>
-
-          <!-- Concept 4: Digital HUD Grid & Interactive Hotspots -->
-          <div class="hud-overlay" aria-hidden="false">
-            <div class="hud-corner hud-corner--tl"></div>
-            <div class="hud-corner hud-corner--tr"></div>
-            <div class="hud-corner hud-corner--bl"></div>
-            <div class="hud-corner hud-corner--br"></div>
-
-            <div class="hud-telemetry">
-              <span class="mono-label">42.9667° N · 47.3981° E</span>
-              <button type="button" class="hud-mode-btn" id="showreelToggleBtn" title="Переключить режим Slow-Mo Showreel">
-                <span class="hud-mode-dot"></span>
-                <span>SHOWREEL: ON</span>
-              </button>
+          <!-- Minimal 360° HUD & Angle Scrubber -->
+          <div class="turntable-hud">
+            <div class="turntable-hud__top">
+              <span class="turntable-badge">
+                <span class="turntable-badge__dot"></span>
+                <span>360° ОБЗОР САЛОНА</span>
+              </span>
+              <span class="turntable-hint">Проведите мышью или свайпните ↔</span>
             </div>
 
-            <!-- Interactive Hotspots -->
-            <div class="hotspot" style="left: 29%; top: 46%;">
-              <button type="button" class="hotspot__dot" aria-label="Кастомный руль Carbon"></button>
-              <div class="hotspot__card">
-                <span class="hotspot__tag">ИНТЕРЬЕР</span>
-                <strong>Руль Carbon &amp; Alcantara</strong>
-                <p>Анатомия, перфорированная кожа и адаптация всех штатных кнопок.</p>
-                <a href="#configurator">Подобрать →</a>
+            <div class="turntable-hud__bottom">
+              <div class="turntable-angles" id="turntableAngles" role="tablist" aria-label="Ракурсы салона">
+                <button type="button" class="turntable-angle is-active" data-angle="0">Кокпит</button>
+                <button type="button" class="turntable-angle" data-angle="1">Руль</button>
+                <button type="button" class="turntable-angle" data-angle="2">Экран 2K</button>
+                <button type="button" class="turntable-angle" data-angle="3">Камера 360°</button>
+                <button type="button" class="turntable-angle" data-angle="4">Ambient</button>
               </div>
-            </div>
-
-            <div class="hotspot" style="left: 53%; top: 51%;">
-              <button type="button" class="hotspot__dot" aria-label="Штатная Android-магнитола QLED 2K"></button>
-              <div class="hotspot__card">
-                <span class="hotspot__tag">МУЛЬТИМЕДИА</span>
-                <strong>Android QLED 2K + CarPlay</strong>
-                <p>Беспроводной CarPlay, штатный звук и подключение Pin-to-Pin.</p>
-                <a href="#configurator">Подобрать →</a>
-              </div>
-            </div>
-
-            <div class="hotspot" style="left: 71%; top: 49%;">
-              <button type="button" class="hotspot__dot" aria-label="Камеры 360 и Ambient подсветка"></button>
-              <div class="hotspot__card">
-                <span class="hotspot__tag">ОБЗОР И СВЕТ</span>
-                <strong>Камеры 360° &amp; Ambient</strong>
-                <p>Круговой 3D-обзор с калибровкой и контурная подсветка салона.</p>
-                <a href="#configurator">Подобрать →</a>
+              <div class="turntable-track" aria-hidden="true">
+                <div class="turntable-needle" id="turntableNeedle"></div>
               </div>
             </div>
           </div>
@@ -541,6 +508,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

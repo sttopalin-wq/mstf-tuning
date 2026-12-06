@@ -8,72 +8,97 @@
     document.body.classList.add('is-loaded');
   }, 480);
 
-  // --- Concept 2: Interactive Before / After Split Slider ---
+  // --- 360° Interior Turntable (Mouse Hover / Touch Swipe / Angle Click) ---
   const portalFrame = document.getElementById('portalFrame');
-  const splitBefore = document.getElementById('splitBefore');
-  const splitDivider = document.getElementById('splitDivider');
-  let splitPct = 52;
-  let isDraggingSplit = false;
+  const turntableFrames = document.querySelectorAll('.turntable-frame');
+  const turntableAngleBtns = document.querySelectorAll('.turntable-angle');
+  const turntableNeedle = document.getElementById('turntableNeedle');
 
-  function setSplit(pct) {
-    splitPct = Math.max(8, Math.min(92, pct));
-    if (splitBefore) splitBefore.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
-    if (splitDivider) {
-      splitDivider.style.left = `${splitPct}%`;
-      splitDivider.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+  let targetTurntable = 0;
+  let currentTurntable = 0;
+  let activeAngleIdx = 0;
+  let isDraggingTurntable = false;
+  let dragStartX = 0;
+  let dragStartVal = 0;
+
+  function applyTurntableVisuals(progress) {
+    const clamped = Math.max(0, Math.min(1, progress));
+    const total = turntableFrames.length;
+    const idx = Math.min(total - 1, Math.floor(clamped * total));
+
+    if (idx !== activeAngleIdx) {
+      activeAngleIdx = idx;
+      for (let i = 0; i < total; i++) {
+        turntableFrames[i].classList.toggle('is-active', i === idx);
+      }
+      for (let i = 0; i < turntableAngleBtns.length; i++) {
+        turntableAngleBtns[i].classList.toggle('is-active', i === idx);
+      }
+    }
+
+    // Subtle panoramic camera pan across the active frame
+    const panX = (0.5 - clamped) * 5;
+    for (let i = 0; i < total; i++) {
+      if (i === idx) {
+        turntableFrames[i].style.transform = `scale(1.06) translate3d(${panX.toFixed(2)}%, 0, 0)`;
+      }
+    }
+
+    if (turntableNeedle) {
+      turntableNeedle.style.transform = `translateX(${(clamped * 400).toFixed(1)}%)`;
     }
   }
 
-  function updateSplitFromClientX(clientX) {
-    if (!portalFrame) return;
-    const rect = portalFrame.getBoundingClientRect();
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setSplit(pct);
-  }
-
-  if (splitDivider && portalFrame) {
-    splitDivider.addEventListener('pointerdown', (e) => {
-      isDraggingSplit = true;
-      splitDivider.setPointerCapture(e.pointerId);
-      updateSplitFromClientX(e.clientX);
-    });
-    splitDivider.addEventListener('pointermove', (e) => {
-      if (isDraggingSplit) updateSplitFromClientX(e.clientX);
-    });
-    splitDivider.addEventListener('pointerup', () => {
-      isDraggingSplit = false;
-    });
-    splitDivider.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') setSplit(splitPct - 4);
-      if (e.key === 'ArrowRight') setSplit(splitPct + 4);
-    });
-  }
-
-  // --- Concept 3: Slow-Mo Showreel Toggle ---
-  const showreelToggleBtn = document.getElementById('showreelToggleBtn');
-  if (showreelToggleBtn && portalFrame) {
-    showreelToggleBtn.addEventListener('click', () => {
-      const paused = portalFrame.classList.toggle('is-showreel-paused');
-      const label = showreelToggleBtn.querySelector('span:last-child');
-      if (label) label.textContent = paused ? 'SHOWREEL: PAUSED' : 'SHOWREEL: ON';
-    });
-  }
-
-  // --- Concept 4: HUD Hotspots (Click/Tap support) ---
-  const hotspots = document.querySelectorAll('.hotspot');
-  hotspots.forEach((spot) => {
-    const dot = spot.querySelector('.hotspot__dot');
-    if (dot) {
-      dot.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const wasOpen = spot.classList.contains('is-open');
-        hotspots.forEach((s) => s.classList.remove('is-open'));
-        if (!wasOpen) spot.classList.add('is-open');
-      });
+  function animateTurntable() {
+    currentTurntable += (targetTurntable - currentTurntable) * 0.12;
+    if (Math.abs(targetTurntable - currentTurntable) > 0.0005) {
+      applyTurntableVisuals(currentTurntable);
     }
-  });
-  document.addEventListener('click', () => {
-    hotspots.forEach((s) => s.classList.remove('is-open'));
+    requestAnimationFrame(animateTurntable);
+  }
+  if (turntableFrames.length > 0) {
+    applyTurntableVisuals(0);
+    requestAnimationFrame(animateTurntable);
+  }
+
+  if (portalFrame) {
+    portalFrame.addEventListener('mousemove', (e) => {
+      if (isDraggingTurntable) return;
+      if (e.target.closest('.turntable-angles')) return;
+      const rect = portalFrame.getBoundingClientRect();
+      targetTurntable = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    });
+
+    portalFrame.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.turntable-angles')) return;
+      isDraggingTurntable = true;
+      dragStartX = e.clientX;
+      dragStartVal = targetTurntable;
+      portalFrame.setPointerCapture(e.pointerId);
+    });
+
+    portalFrame.addEventListener('pointermove', (e) => {
+      if (!isDraggingTurntable) return;
+      const rect = portalFrame.getBoundingClientRect();
+      const delta = (e.clientX - dragStartX) / rect.width;
+      targetTurntable = Math.max(0, Math.min(1, dragStartVal + delta * 1.4));
+    });
+
+    portalFrame.addEventListener('pointerup', () => {
+      isDraggingTurntable = false;
+    });
+
+    portalFrame.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') targetTurntable = Math.min(1, targetTurntable + 0.2);
+      if (e.key === 'ArrowLeft') targetTurntable = Math.max(0, targetTurntable - 0.2);
+    });
+  }
+
+  turntableAngleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.angle);
+      targetTurntable = (idx + 0.5) / turntableFrames.length;
+    });
   });
 
   // --- Hero Studio Softbox Spotlight ---
