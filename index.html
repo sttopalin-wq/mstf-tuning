@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <!-- Floating Service Image Preview (Desktop) -->
@@ -236,7 +236,7 @@
       </div>
     </div>
 
-    <!-- Services Section -->
+    <!-- Services Section: Apple Sticky Stage (1) -->
     <section class="section section--light" id="services">
       <div class="container">
         <div class="section-head reveal">
@@ -244,58 +244,50 @@
             <h2 class="section-title">Что мы делаем</h2>
           </div>
           <p class="section-desc">
-            Подбираем оборудование под вашу комплектацию. Все штатные кнопки на руле, парктроники и бортовой компьютер продолжают работать.
+            Штатные кнопки руля, парктроники и климат-контроль работают как с завода.
           </p>
         </div>
 
-        <div class="services-list">
-          <article class="service-row reveal" data-service="headunit" data-img="assets/images/android-headunit.jpg">
-            <div class="service-row__num">01</div>
-            <div class="service-row__main">
-              <h3 class="service-row__title">Android-магнитолы и CarPlay</h3>
-              <p class="service-row__text">QLED 2K экраны, беспроводной Apple CarPlay и Android Auto, интеграция со штатным усилителем и бортовым компьютером.</p>
+        <div class="sticky-stage" id="stickyStage">
+          <div class="sticky-stage__media">
+            <div class="sticky-stage__frame">
+              <img src="assets/images/android-headunit.jpg" alt="Android-магнитолы и CarPlay" class="sticky-stage__img is-active" data-stage-img="0">
+              <img src="assets/images/camera-360.jpg" alt="Камеры 360 и парковочные системы" class="sticky-stage__img" data-stage-img="1">
+              <img src="assets/images/custom-steering.jpg" alt="Кастомные рули и анатомия" class="sticky-stage__img" data-stage-img="2">
+              <img src="assets/images/installation-process.jpg" alt="Автоэлектрика и монтаж Pin-to-Pin" class="sticky-stage__img" data-stage-img="3">
+              <div class="sticky-stage__caption" id="stageCaption">Android QLED 2K · CarPlay</div>
             </div>
-            <div class="service-row__meta">
-              <span class="service-row__tag">Teyes · OEM+ · CarPlay</span>
-              <a href="#configurator" class="service-row__link">Подобрать →</a>
-            </div>
-          </article>
+          </div>
 
-          <article class="service-row reveal" data-service="camera" data-img="assets/images/camera-360.jpg">
-            <div class="service-row__num">02</div>
-            <div class="service-row__main">
-              <h3 class="service-row__title">Камеры 360° и парковочные системы</h3>
-              <p class="service-row__text">Системы кругового обзора 3D с точной калибровкой по матам, AHD-камеры заднего вида с динамическими линиями и омыватели.</p>
-            </div>
-            <div class="service-row__meta">
-              <span class="service-row__tag">360° Bird-View · AHD</span>
-              <a href="#configurator" class="service-row__link">Подобрать →</a>
-            </div>
-          </article>
+          <div class="sticky-stage__chapters">
+            <article class="stage-chapter is-active" data-stage="0" data-caption="Android QLED 2K · CarPlay">
+              <span class="stage-chapter__tag">Мультимедиа</span>
+              <h3 class="stage-chapter__title">Android-магнитолы и CarPlay</h3>
+              <p class="stage-chapter__text">QLED 2K экраны, беспроводной Apple CarPlay и штатный звук.</p>
+              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
+            </article>
 
-          <article class="service-row reveal" data-service="steering" data-img="assets/images/custom-steering.jpg">
-            <div class="service-row__num">03</div>
-            <div class="service-row__main">
-              <h3 class="service-row__title">Кастомные рули и анатомия</h3>
-              <p class="service-row__text">Установка спортивных и рестайлинговых рулей с карбоном, алькантарой, LED-индикацией, подогревом и полной адаптацией кнопок.</p>
-            </div>
-            <div class="service-row__meta">
-              <span class="service-row__tag">Карбон · Наппа · Алькантара</span>
-              <a href="#configurator" class="service-row__link">Подобрать →</a>
-            </div>
-          </article>
+            <article class="stage-chapter" data-stage="1" data-caption="Круговой обзор 360° HD">
+              <span class="stage-chapter__tag">Обзор</span>
+              <h3 class="stage-chapter__title">Камеры 360° и парковка</h3>
+              <p class="stage-chapter__text">4 камеры Sony, 3D-проекция и калибровка по разметке.</p>
+              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
+            </article>
 
-          <article class="service-row reveal" data-service="electric" data-img="assets/images/ambient-retrofit.jpg">
-            <div class="service-row__num">04</div>
-            <div class="service-row__main">
-              <h3 class="service-row__title">Автоэлектрика, подсветка и чип-тюнинг</h3>
-              <p class="service-row__text">Контурная подсветка салона Ambient Light, активация скрытых опций, диагностика электроники и настройка блоков управления.</p>
-            </div>
-            <div class="service-row__meta">
-              <span class="service-row__tag">Ambient · Stage 1 · Диагностика</span>
-              <a href="#configurator" class="service-row__link">Подобрать →</a>
-            </div>
-          </article>
+            <article class="stage-chapter" data-stage="2" data-caption="Руль Carbon & Alcantara">
+              <span class="stage-chapter__tag">Интерьер</span>
+              <h3 class="stage-chapter__title">Кастомные рули и анатомия</h3>
+              <p class="stage-chapter__text">Карбон, перфорированная кожа, подогрев и рабочие лепестки.</p>
+              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
+            </article>
+
+            <article class="stage-chapter" data-stage="3" data-caption="Штатный монтаж Pin-to-Pin">
+              <span class="stage-chapter__tag">Электрика</span>
+              <h3 class="stage-chapter__title">Подсветка и автоэлектрика</h3>
+              <p class="stage-chapter__text">Контурный свет Ambient, активация опций и чип-тюнинг.</p>
+              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -447,38 +439,62 @@
       </div>
     </section>
 
-    <!-- About / Advantages Section -->
-    <section class="section section--light section--bordered" id="about">
+    <!-- About Bento Section (2, 4, 5) -->
+    <section class="section section--light" id="about">
       <div class="container">
-        <div class="about-grid">
-          <div class="about-grid__lead reveal">
-            <h2 class="section-title">Аккуратный монтаж<br>без скруток и скрипов</h2>
-            <p class="about-lead-text">
-              В MSTF Tuning не режут заводскую проводку. Мы ставим магнитолы и дооснащение через штатные переходные колодки, проклеиваем стыки антискрипом и настраиваем каждую камеру вручную.
-            </p>
-            <div class="about-rating">
-              <div class="about-rating__score">4.3</div>
-              <div class="about-rating__info">
-                <strong>Рейтинг в Яндекс Картах</strong>
-                <span>Махачкала, район Северного поста ГАИ</span>
-              </div>
-            </div>
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Тишина в салоне.<br>Как с завода.</h2>
           </div>
+          <p class="section-desc">
+            Не режем штатную проводку. Проклеиваем стыки антискрипом и настраиваем каждую камеру вручную.
+          </p>
+        </div>
 
-          <div class="about-pillars">
-            <div class="pillar reveal">
-              <h3 class="pillar__title">Подбор под комплектацию</h3>
-              <p class="pillar__text">Учитываем год выпуска и наличие штатного усилителя, чтобы кнопки руля и климат-контроль работали без ошибок.</p>
+        <div class="bento-grid">
+          <article class="bento-card bento-card--hero bento-card--photo reveal">
+            <img src="assets/images/installation-process.jpg" alt="Подключение штатных разъемов Pin-to-Pin" loading="lazy">
+            <div class="bento-card__scrim"></div>
+            <div class="bento-card__content">
+              <span class="bento-card__kicker">Монтаж</span>
+              <h3 class="bento-card__big">0 скруток</h3>
+              <p class="bento-card__sub">Подключение через переходные колодки Pin-to-Pin и флисовая лента на жгутах.</p>
             </div>
-            <div class="pillar reveal">
-              <h3 class="pillar__title">Чистый разбор салона</h3>
-              <p class="pillar__text">Используем пластиковые съемники, обматываем жгуты флисовой лентой и проверяем панель на отсутствие зазоров.</p>
+          </article>
+
+          <article class="bento-card bento-card--dark bento-card--wide reveal">
+            <div class="bento-card__content">
+              <span class="bento-card__kicker">Экран</span>
+              <h3 class="bento-card__big">2K QLED</h3>
+              <p class="bento-card__sub">8-ядерные процессоры и беспроводной Apple CarPlay без задержек.</p>
             </div>
-            <div class="pillar reveal">
-              <h3 class="pillar__title">Гарантия и поддержка</h3>
-              <p class="pillar__text">Проверяем все функции вместе с вами при выдаче авто и остаемся на связи по любым вопросам.</p>
+          </article>
+
+          <article class="bento-card bento-card--third reveal">
+            <div class="bento-card__content">
+              <span class="bento-card__kicker">Обзор</span>
+              <h3 class="bento-card__big">360° HD</h3>
+              <p class="bento-card__sub">Калибровка камер кругового обзора по разметке.</p>
             </div>
-          </div>
+          </article>
+
+          <article class="bento-card bento-card--third reveal">
+            <div class="bento-card__content">
+              <span class="bento-card__kicker">Отзывы</span>
+              <h3 class="bento-card__big">4.3 ★</h3>
+              <p class="bento-card__sub">Рейтинг на Яндекс Картах, Махачкала.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--third bento-card--photo reveal">
+            <img src="assets/images/custom-steering.jpg" alt="Сохранение кнопок руля" loading="lazy">
+            <div class="bento-card__scrim"></div>
+            <div class="bento-card__content">
+              <span class="bento-card__kicker">Штатно</span>
+              <h3 class="bento-card__big">100%</h3>
+              <p class="bento-card__sub">Все кнопки руля и климат работают.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -564,6 +580,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

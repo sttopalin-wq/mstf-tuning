@@ -167,7 +167,7 @@
       id: 'android-qled',
       category: 'Мультимедиа',
       title: 'Штатная Android-магнитола QLED 2K',
-      desc: 'Быстрый 8-ядерный процессор, беспроводной Apple CarPlay / Android Auto, штатная рамка и проводка Pin-to-Pin.',
+      desc: '8 ядер · Беспроводной CarPlay · Штатные кнопки работают.',
       price: 'от 24 000 ₽',
       image: 'assets/images/android-headunit.jpg'
     },
@@ -175,7 +175,7 @@
       id: 'camera-360',
       category: 'Безопасность',
       title: 'Система кругового обзора 360° HD',
-      desc: '4 широкоугольные камеры Sony, 3D-проекция автомобиля на экране, калибровка по матам и динамические линии.',
+      desc: '4 камеры Sony · 3D-проекция · Калибровка по разметке.',
       price: 'от 28 000 ₽',
       image: 'assets/images/camera-360.jpg'
     },
@@ -183,7 +183,7 @@
       id: 'custom-steering',
       category: 'Интерьер',
       title: 'Кастомный руль Carbon & Alcantara',
-      desc: 'Анатомический профиль, матовый или кованый карбон, перфорированная кожа, сохранение и адаптация всех кнопок.',
+      desc: 'Анатомия · Карбон и перфорированная кожа · Подогрев.',
       price: 'от 35 000 ₽',
       image: 'assets/images/custom-steering.jpg'
     },
@@ -191,7 +191,7 @@
       id: 'ambient-light',
       category: 'Освещение',
       title: 'Контурная подсветка салона Ambient',
-      desc: 'Многозонная RGB-подсветка торпедо, дверей и зоны ног с управлением со смартфона или штатного меню.',
+      desc: 'Торпедо, двери и зона ног · Управление со смартфона.',
       price: 'от 18 000 ₽',
       image: 'assets/images/ambient-retrofit.jpg'
     },
@@ -199,7 +199,7 @@
       id: 'oem-package',
       category: 'Под ключ',
       title: 'Комплексное дооснащение салона OEM+',
-      desc: 'Индивидуальная сборка: Android-экран + камера 360° + кастомный руль с установкой и настройкой за один визит.',
+      desc: 'Экран QLED 2K + камера 360° + кастомный руль за один визит.',
       price: 'от 65 000 ₽',
       image: 'assets/images/hero-interior.jpg'
     },
@@ -207,7 +207,7 @@
       id: 'oem-electric',
       category: 'Автоэлектрика',
       title: 'Автоэлектрика, чип-тюнинг и монтаж Pin-to-Pin',
-      desc: 'Активация скрытых опций, подключение видеорегистраторов скрытого монтажа, диагностика и чип-тюнинг.',
+      desc: 'Активация опций · Скрытый регистратор · Без скруток.',
       price: 'от 5 000 ₽',
       image: 'assets/images/installation-process.jpg'
     }
@@ -243,6 +243,38 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // --- Apple Sticky Stage Scroll Observer ---
+  const stageChapters = document.querySelectorAll('.stage-chapter');
+  const stageImgs = document.querySelectorAll('.sticky-stage__img');
+  const stageCaption = document.getElementById('stageCaption');
+
+  function activateStage(idx, caption) {
+    stageChapters.forEach((c) => c.classList.toggle('is-active', c.dataset.stage === String(idx)));
+    stageImgs.forEach((img) => img.classList.toggle('is-active', img.dataset.stageImg === String(idx)));
+    if (stageCaption && caption) stageCaption.textContent = caption;
+  }
+
+  if (stageChapters.length > 0) {
+    stageChapters.forEach((chapter) => {
+      chapter.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        activateStage(chapter.dataset.stage, chapter.dataset.caption);
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const stageObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            activateStage(entry.target.dataset.stage, entry.target.dataset.caption);
+          }
+        });
+      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 });
+
+      stageChapters.forEach((chapter) => stageObserver.observe(chapter));
+    }
+  }
 
   // --- Reveal on Scroll ---
   const revealEls = document.querySelectorAll('.reveal');
