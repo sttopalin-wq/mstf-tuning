@@ -437,6 +437,39 @@
   const resultsCount = document.getElementById('resultsCount');
   const resultsGrid = document.getElementById('resultsGrid');
 
+  const summaryCarTitle = document.getElementById('summaryCarTitle');
+  const summaryCarNote = document.getElementById('summaryCarNote');
+  const summaryTime = document.getElementById('summaryTime');
+  const summaryCompat = document.getElementById('summaryCompat');
+
+  const BRAND_NOTES = {
+    'Toyota': 'Сохраняем штатный усилитель JBL, кнопки руля и вывод климата на экран.',
+    'Lexus': 'Штатная интеграция с джойстиком/тачпадом и поддержкой кругового обзора.',
+    'Mercedes-Benz': 'Подключение к системам NTG / MBUX, адаптация рулей AMG и контурной подсветки.',
+    'BMW': 'Интеграция с NBT / EVO / MGU, сохранение джойстика iDrive и лепестков.',
+    'Kia': 'Полная совместимость с CANBUS, штатной камерой и подогревом руля.',
+    'Hyundai': 'Установка без зазоров через переходную рамку, поддержка CarPlay и 360°.',
+    'Volkswagen': 'Активация скрытых опций, сохранение парктроников и штатного меню авто.',
+    'Lada': 'Подбор рамки под торпедо, установка Teyes / QLED 2K и камеры заднего вида.',
+    'Другая марка': 'Индивидуальный подбор переходной рамки и проводки Pin-to-Pin по фото панели.'
+  };
+
+  function updateSummaryPanel() {
+    if (!summaryCarTitle) return;
+    if (!state.brand) {
+      summaryCarTitle.textContent = 'Авто не выбрано';
+      summaryCarNote.textContent = 'Выберите марку, модель и год — подскажем совместимость со штатным усилителем, кнопками руля и время работы в боксе.';
+      summaryTime.textContent = '2 – 5 часов';
+      summaryCompat.textContent = 'Подбираем по VIN / году';
+      return;
+    }
+    const parts = [state.brand, state.model, state.year].filter(Boolean);
+    summaryCarTitle.textContent = parts.join(' · ');
+    summaryCarNote.textContent = BRAND_NOTES[state.brand] || BRAND_NOTES['Другая марка'];
+    summaryTime.textContent = state.year ? '2 – 4 часа в студии' : 'Уточняется после года';
+    summaryCompat.textContent = state.year ? '100% Pin-to-Pin' : 'Подбор комплектации';
+  }
+
   function renderBrands() {
     brandGrid.innerHTML = '';
     Object.keys(CAR_DATA).forEach((brand) => {
@@ -508,6 +541,7 @@
     stepLabels[3].textContent = 'Год выпуска';
     selectedBrandText.textContent = `(${brand})`;
     configResults.hidden = true;
+    updateSummaryPanel();
     renderBrands();
     renderModels();
     goToStep(2);
@@ -520,6 +554,7 @@
     stepLabels[3].textContent = 'Год выпуска';
     selectedModelText.textContent = `(${state.brand} ${model})`;
     configResults.hidden = true;
+    updateSummaryPanel();
     renderModels();
     renderYears();
     goToStep(3);
@@ -528,6 +563,7 @@
   function selectYear(year) {
     state.year = year;
     stepLabels[3].textContent = year;
+    updateSummaryPanel();
     renderYears();
     renderResults();
   }
@@ -584,6 +620,7 @@
     stepLabels[2].textContent = 'Модель';
     stepLabels[3].textContent = 'Год выпуска';
     configResults.hidden = true;
+    updateSummaryPanel();
     renderBrands();
     goToStep(1);
   });
@@ -648,6 +685,18 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
       closeLightbox();
+    }
+  });
+
+  // --- FAQ Accordion ---
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      });
     }
   });
 

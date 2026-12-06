@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MSTF Tuning — Тюнинг и дооснащение автомобилей в Махачкале</title>
-  <meta name="description" content="MSTF Tuning в Махачкале: установка Android-магнитол, камер 360°, кастомных рулей, чип-тюнинг и автоэлектрика уровня OEM+. Проспект Али-Гаджи Акушинского, 427.">
-  <meta name="theme-color" content="#0A0B0D">
+  <meta name="description" content="MSTF Tuning в Махачкале: установка Android-магнитол, камер 360°, кастомных рулей, чип-тюнинг и автоэлектрика. Проспект Али-Гаджи Акушинского, 427.">
+  <meta name="theme-color" content="#090A0C">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <!-- Scroll Progress Hairline -->
@@ -33,7 +33,9 @@
         <a href="#hero" class="nav__link">Главная</a>
         <a href="#services" class="nav__link">Услуги</a>
         <a href="#configurator" class="nav__link">Подбор</a>
-        <a href="#gallery" class="nav__link">Галерея</a>
+        <a href="#gallery" class="nav__link">Кейсы</a>
+        <a href="#reviews" class="nav__link">Отзывы</a>
+        <a href="#faq" class="nav__link">FAQ</a>
         <a href="#contacts" class="nav__link">Контакты</a>
       </nav>
 
@@ -64,7 +66,9 @@
       <a href="#hero" class="mobile-drawer__link">Главная</a>
       <a href="#services" class="mobile-drawer__link">Услуги</a>
       <a href="#configurator" class="mobile-drawer__link">Подбор под авто</a>
-      <a href="#gallery" class="mobile-drawer__link">Галерея работ</a>
+      <a href="#gallery" class="mobile-drawer__link">Кейсы</a>
+      <a href="#reviews" class="mobile-drawer__link">Отзывы</a>
+      <a href="#faq" class="mobile-drawer__link">FAQ</a>
       <a href="#contacts" class="mobile-drawer__link">Контакты</a>
     </nav>
     <div class="mobile-drawer__footer">
@@ -78,7 +82,7 @@
   </div>
 
   <main>
-    <!-- Hero Section: Unified 5-in-1 Atelier Opening -->
+    <!-- Hero Section: 360° Interior Turntable -->
     <section class="hero" id="hero">
       <div class="container hero__header-block">
         <div class="hero__headline-row">
@@ -103,17 +107,15 @@
         </div>
       </div>
 
-      <!-- Concept 5: Editorial Portal with 360° Interior Turntable -->
+      <!-- Editorial Portal with 360° Interior Turntable -->
       <div class="portal-stage" id="portalStage">
         <div class="portal-frame portal-frame--turntable" id="portalFrame" tabindex="0" aria-label="Интерактивный осмотр салона на 360 градусов">
-          <!-- Concept 1: Ignition Darkness Overlay -->
           <div class="ignition-veil" id="ignitionVeil" aria-hidden="true">
             <div class="ignition-veil__hud">
               <span class="mono-label">IGNITION // ЗАПУСК СИСТЕМЫ</span>
             </div>
           </div>
 
-          <!-- 360° Multi-Angle Cabin Turntable -->
           <div class="turntable-viewport" id="turntableViewport">
             <img src="assets/images/turntable/angle-2-luxury.jpg" alt="Широкий кокпит Mercedes-Benz с цифровым экраном" class="turntable-frame is-active" data-angle="0">
             <img src="assets/images/turntable/angle-0-cockpit.jpg" alt="Кастомный руль BMW M Carbon и цифровая приборка" class="turntable-frame" data-angle="1">
@@ -124,7 +126,6 @@
 
           <div class="turntable-vignette" aria-hidden="true"></div>
 
-          <!-- Minimal 360° HUD & Angle Scrubber -->
           <div class="turntable-hud">
             <div class="turntable-hud__top">
               <span class="turntable-badge">
@@ -153,7 +154,7 @@
       </div>
     </section>
 
-    <!-- Services Section: Centered Apple Scroll Theater -->
+    <!-- Services Section: Centered Scroll Theater -->
     <section class="theater-section" id="services">
       <div class="theater-sticky">
         <div class="container theater-container">
@@ -182,7 +183,7 @@
               </div>
               <div class="theater-info__actions">
                 <span class="theater-counter" id="theaterCounter">01 / 04</span>
-                <a href="#configurator" class="btn btn--dark-pill">Подобрать под авто →</a>
+                <a href="#configurator" class="btn btn--primary">Подобрать под авто →</a>
               </div>
             </div>
           </div>
@@ -190,20 +191,19 @@
       </div>
     </section>
 
-    <!-- 3-Step Interactive Configurator -->
-    <section class="section section--dark" id="configurator">
+    <!-- 3-Step Interactive Configurator with Live Spec Card -->
+    <section class="section section--surface" id="configurator">
       <div class="container">
-        <div class="section-head section-head--dark reveal">
+        <div class="section-head reveal">
           <div>
-            <h2 class="section-title section-title--light">Подбор в 3 шага</h2>
+            <h2 class="section-title">Подбор в 3 шага</h2>
           </div>
-          <p class="section-desc section-desc--light">
+          <p class="section-desc">
             Выберите марку, модель и год выпуска, чтобы увидеть подходящие решения и сразу отправить запрос в WhatsApp.
           </p>
         </div>
 
         <div class="configurator reveal" id="configuratorApp">
-          <!-- Progress & Summary Bar -->
           <div class="configurator__header">
             <div class="steps-indicator" role="tablist" aria-label="Шаги подбора">
               <button type="button" class="step-pill is-active" data-step="1">
@@ -231,32 +231,57 @@
             <div class="configurator__progress-bar" id="configProgressBar" style="width: 33.33%"></div>
           </div>
 
-          <!-- Step Panels -->
-          <div class="configurator__body">
-            <!-- Step 1: Brand -->
-            <div class="step-panel is-active" id="panelStep1">
-              <p class="step-panel__prompt">Шаг 1. Выберите марку вашего автомобиля</p>
-              <div class="options-grid" id="brandGrid"></div>
+          <div class="configurator__workspace">
+            <div class="configurator__body">
+              <!-- Step 1: Brand -->
+              <div class="step-panel is-active" id="panelStep1">
+                <p class="step-panel__prompt">Шаг 1. Выберите марку вашего автомобиля</p>
+                <div class="options-grid" id="brandGrid"></div>
+              </div>
+
+              <!-- Step 2: Model -->
+              <div class="step-panel" id="panelStep2">
+                <p class="step-panel__prompt">Шаг 2. Выберите модель <span id="selectedBrandText" class="text-accent"></span></p>
+                <div class="options-grid" id="modelGrid"></div>
+              </div>
+
+              <!-- Step 3: Year -->
+              <div class="step-panel" id="panelStep3">
+                <p class="step-panel__prompt">Шаг 3. Выберите год выпуска <span id="selectedModelText" class="text-accent"></span></p>
+                <div class="options-grid options-grid--years" id="yearGrid"></div>
+              </div>
             </div>
 
-            <!-- Step 2: Model -->
-            <div class="step-panel" id="panelStep2">
-              <p class="step-panel__prompt">Шаг 2. Выберите модель <span id="selectedBrandText" class="text-accent"></span></p>
-              <div class="options-grid" id="modelGrid"></div>
-            </div>
-
-            <!-- Step 3: Year -->
-            <div class="step-panel" id="panelStep3">
-              <p class="step-panel__prompt">Шаг 3. Выберите год выпуска <span id="selectedModelText" class="text-accent"></span></p>
-              <div class="options-grid options-grid--years" id="yearGrid"></div>
-            </div>
+            <!-- Live Spec Summary Card -->
+            <aside class="config-summary" id="configSummary">
+              <div class="config-summary__top">
+                <span class="config-summary__badge">Сборка</span>
+                <h3 class="config-summary__car" id="summaryCarTitle">Авто не выбрано</h3>
+                <p class="config-summary__note" id="summaryCarNote">
+                  Выберите марку, модель и год — подскажем совместимость со штатным усилителем, кнопками руля и время работы в боксе.
+                </p>
+              </div>
+              <div class="config-summary__specs">
+                <div class="config-summary__row">
+                  <span>Подключение</span>
+                  <strong>Pin-to-Pin</strong>
+                </div>
+                <div class="config-summary__row">
+                  <span>Время в студии</span>
+                  <strong id="summaryTime">2 – 5 часов</strong>
+                </div>
+                <div class="config-summary__row">
+                  <span>Совместимость</span>
+                  <strong id="summaryCompat">Подбираем по VIN / году</strong>
+                </div>
+              </div>
+            </aside>
           </div>
 
           <!-- Results Area -->
           <div class="configurator__results" id="configResults" hidden>
             <div class="results-header">
               <div>
-                <span class="mono-label">ДОСТУПНЫЕ РЕШЕНИЯ</span>
                 <h3 class="results-header__title" id="resultsCarTitle"></h3>
               </div>
               <span class="results-header__count" id="resultsCount"></span>
@@ -267,78 +292,93 @@
       </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section class="section section--light" id="gallery">
+    <!-- Portfolio Cases Section (Unique Images + Real Car Specs) -->
+    <section class="section section--base" id="gallery">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <h2 class="section-title">Примеры работ</h2>
+            <h2 class="section-title">Реальные кейсы</h2>
           </div>
-          <div class="gallery-filters" role="group" aria-label="Фильтр галереи">
+          <div class="gallery-filters" role="group" aria-label="Фильтр кейсов">
             <button type="button" class="filter-btn is-active" data-filter="all">Все работы</button>
             <button type="button" class="filter-btn" data-filter="headunit">Магнитолы</button>
             <button type="button" class="filter-btn" data-filter="steering">Рули</button>
             <button type="button" class="filter-btn" data-filter="camera">Камеры 360°</button>
-            <button type="button" class="filter-btn" data-filter="process">Процесс</button>
+            <button type="button" class="filter-btn" data-filter="process">Проводка</button>
           </div>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-          <figure class="gallery-card gallery-card--wide reveal" data-category="headunit" data-title="Штатная интеграция Android QLED 2K" data-desc="Полное сохранение штатных функций, беспроводной CarPlay и вывод климат-контроля на экран.">
+          <figure class="gallery-card gallery-card--wide reveal" data-category="headunit" data-title="Toyota Camry XV70 — Android QLED 2K + CarPlay" data-desc="Установка широкоформатного экрана без зазоров, беспроводной CarPlay, штатная камера и кнопки руля работают.">
             <div class="gallery-card__img-wrap">
-              <img src="assets/images/android-headunit.jpg" alt="Установка широкоформатной Android-магнитолы в салоне" loading="lazy">
+              <img src="assets/images/cases/case-camry.jpg" alt="Toyota Camry XV70 — установка Android QLED 2K и CarPlay" loading="lazy">
             </div>
             <figcaption class="gallery-card__caption">
-              <span class="gallery-card__cat">Магнитолы</span>
-              <h3 class="gallery-card__title">Штатная интеграция Android QLED 2K</h3>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__cat">Toyota Camry XV70</span>
+                <span class="gallery-card__time">3.5 часа · от 28 000 ₽</span>
+              </div>
+              <h3 class="gallery-card__title">Android QLED 2K + беспроводной CarPlay</h3>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card gallery-card--wide reveal" data-category="steering" data-title="Кастомный руль с карбоном и алькантарой" data-desc="Анатомическая геометрия, матовый карбон, перфорированная кожа и подключение всех штатных кнопок.">
+          <figure class="gallery-card gallery-card--wide reveal" data-category="steering" data-title="Mercedes-Benz — Руль Forged Carbon + Алькантара" data-desc="Анатомический руль из кованого карбона с перфорированной алькантарой, адаптация всех кнопок и подсветка.">
             <div class="gallery-card__img-wrap">
-              <img src="assets/images/custom-steering.jpg" alt="Кастомный руль с карбоном и перфорированной кожей" loading="lazy">
+              <img src="assets/images/cases/case-mercedes.jpg" alt="Mercedes-Benz — кастомный руль Forged Carbon и подсветка" loading="lazy">
             </div>
             <figcaption class="gallery-card__caption">
-              <span class="gallery-card__cat">Рули</span>
-              <h3 class="gallery-card__title">Анатомический руль Carbon & Alcantara</h3>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__cat">Mercedes-Benz E / GLE</span>
+                <span class="gallery-card__time">2 часа · от 45 000 ₽</span>
+              </div>
+              <h3 class="gallery-card__title">Руль Forged Carbon + алькантара</h3>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card reveal" data-category="camera" data-title="Система кругового обзора 360° HD" data-desc="Четыре широкоугольные камеры с калибровкой в 3D-режиме и динамической траекторией парковки.">
+          <figure class="gallery-card reveal" data-category="camera" data-title="Toyota Land Cruiser 200 — Круговой обзор 360° HD" data-desc="Установка 4 широкоугольных камер Sony с калибровкой в 3D и выводом на экран высокого разрешения.">
             <div class="gallery-card__img-wrap">
-              <img src="assets/images/camera-360.jpg" alt="Система кругового обзора 360 градусов на экране автомобиля" loading="lazy">
+              <img src="assets/images/cases/case-lc200.jpg" alt="Toyota Land Cruiser 200 — система кругового обзора 360" loading="lazy">
             </div>
             <figcaption class="gallery-card__caption">
-              <span class="gallery-card__cat">Камеры 360°</span>
-              <h3 class="gallery-card__title">Круговой обзор 360° с 3D-проекцией</h3>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__cat">Land Cruiser 200 / Prado</span>
+                <span class="gallery-card__time">5 часов · от 52 000 ₽</span>
+              </div>
+              <h3 class="gallery-card__title">Круговой обзор 360° HD + экран</h3>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card reveal" data-category="process" data-title="Чистый монтаж Pin-to-Pin" data-desc="Аккуратная укладка проводки в антискрип-ленту, подключение в штатные разъемы без скруток.">
+          <figure class="gallery-card reveal" data-category="steering" data-title="BMW X5 / 5 Series — Руль M-стиль и лепестки" data-desc="Перешив в кожу Nappa и карбон, подключение подогрева и подрулевых лепестков без ошибок по подушке.">
             <div class="gallery-card__img-wrap">
-              <img src="assets/images/installation-process.jpg" alt="Процесс аккуратной установки автоэлектроники в студии MSTF Tuning" loading="lazy">
+              <img src="assets/images/custom-steering.jpg" alt="BMW — спортивный карбоновый руль" loading="lazy">
             </div>
             <figcaption class="gallery-card__caption">
-              <span class="gallery-card__cat">Процесс</span>
-              <h3 class="gallery-card__title">Монтаж уровня OEM+ в студии</h3>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__cat">BMW X5 / 5 Series</span>
+                <span class="gallery-card__time">2.5 часа · от 38 000 ₽</span>
+              </div>
+              <h3 class="gallery-card__title">Анатомический руль M Carbon</h3>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card reveal" data-category="headunit" data-title="Контурная подсветка и цифровая приборка" data-desc="Индивидуальная настройка контурного освещения салона и модернизация мультимедийной зоны.">
+          <figure class="gallery-card reveal" data-category="process" data-title="Монтаж Pin-to-Pin и антискрип жгутов" data-desc="Подключение в заводские разъемы без скруток, изоляция флисовой лентой и проверка на отсутствие сверчков.">
             <div class="gallery-card__img-wrap">
-              <img src="assets/images/ambient-retrofit.jpg" alt="Контурная подсветка салона и цифровая приборная панель" loading="lazy">
+              <img src="assets/images/cases/case-harness.jpg" alt="Штатный жгут проводки Pin-to-Pin в флисовой ленте" loading="lazy">
             </div>
             <figcaption class="gallery-card__caption">
-              <span class="gallery-card__cat">Дооснащение</span>
-              <h3 class="gallery-card__title">Ambient Light & Digital Cockpit</h3>
+              <div class="gallery-card__meta">
+                <span class="gallery-card__cat">Любой автомобиль</span>
+                <span class="gallery-card__time">Стандарт студии</span>
+              </div>
+              <h3 class="gallery-card__title">Проводка Pin-to-Pin в антискрипе</h3>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- About Bento Section (2, 4, 5) -->
-    <section class="section section--light" id="about">
+    <!-- Bento Specs Section -->
+    <section class="section section--surface" id="about">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -351,18 +391,18 @@
 
         <div class="bento-grid">
           <article class="bento-card bento-card--hero bento-card--photo reveal">
-            <img src="assets/images/installation-process.jpg" alt="Подключение штатных разъемов Pin-to-Pin" loading="lazy">
+            <img src="assets/images/cases/case-harness.jpg" alt="Подключение штатных разъемов Pin-to-Pin" loading="lazy">
             <div class="bento-card__scrim"></div>
             <div class="bento-card__content">
               <span class="bento-card__kicker">Монтаж</span>
               <h3 class="bento-card__big">0 скруток</h3>
-              <p class="bento-card__sub">Подключение через переходные колодки Pin-to-Pin и флисовая лента на жгутах.</p>
+              <p class="bento-card__sub">Переходные колодки Pin-to-Pin и флисовая лента на каждом жгуте.</p>
             </div>
           </article>
 
-          <article class="bento-card bento-card--dark bento-card--wide reveal">
+          <article class="bento-card bento-card--accent-card bento-card--wide reveal">
             <div class="bento-card__content">
-              <span class="bento-card__kicker">Экран</span>
+              <span class="bento-card__kicker">Мультимедиа</span>
               <h3 class="bento-card__big">2K QLED</h3>
               <p class="bento-card__sub">8-ядерные процессоры и беспроводной Apple CarPlay без задержек.</p>
             </div>
@@ -378,14 +418,14 @@
 
           <article class="bento-card bento-card--third reveal">
             <div class="bento-card__content">
-              <span class="bento-card__kicker">Отзывы</span>
+              <span class="bento-card__kicker">Яндекс Карты</span>
               <h3 class="bento-card__big">4.3 ★</h3>
-              <p class="bento-card__sub">Рейтинг на Яндекс Картах, Махачкала.</p>
+              <p class="bento-card__sub">Честные оценки клиентов, Махачкала.</p>
             </div>
           </article>
 
           <article class="bento-card bento-card--third bento-card--photo reveal">
-            <img src="assets/images/custom-steering.jpg" alt="Сохранение кнопок руля" loading="lazy">
+            <img src="assets/images/ambient-retrofit.jpg" alt="Контурная подсветка и штатные кнопки" loading="lazy">
             <div class="bento-card__scrim"></div>
             <div class="bento-card__content">
               <span class="bento-card__kicker">Штатно</span>
@@ -393,6 +433,117 @@
               <p class="bento-card__sub">Все кнопки руля и климат работают.</p>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews & Instagram Showcase -->
+    <section class="section section--base" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Отзывы и лента</h2>
+          </div>
+          <p class="section-desc">
+            Свежие работы каждый день публикуем в Instagram @mstf.tuning — подписывайтесь, чтобы видеть реальные машины из нашего бокса.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="review-card__top">
+              <span class="review-card__car">Toyota Camry 70</span>
+              <span class="review-card__stars">★★★★★</span>
+            </div>
+            <p class="review-card__text">«Поставили большой экран QLED и камеру заднего вида. Зазоры ровные, звук не испортился, все кнопки на руле работают как положено. Сделали за полдня.»</p>
+            <span class="review-card__author">Магомед · Махачкала</span>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__top">
+              <span class="review-card__car">Land Cruiser 200</span>
+              <span class="review-card__stars">★★★★★</span>
+            </div>
+            <p class="review-card__text">«Делал круговой обзор 360 и обновление мультимедиа. Ребята аккуратные, всю проводку замотали в антискрип, ничего не дребезжит на плохой дороге.»</p>
+            <span class="review-card__author">Расул · Махачкала</span>
+          </article>
+
+          <article class="review-card review-card--ig reveal">
+            <div class="review-card__top">
+              <span class="review-card__car">@mstf.tuning</span>
+              <span class="review-card__ig-badge">Instagram</span>
+            </div>
+            <p class="review-card__text">Обзоры установленных магнитол, рулей и систем 360° прямо из бокса на Акушинского, 427. Пишите в Direct или WhatsApp для записи.</p>
+            <a href="https://www.instagram.com/mstf.tuning/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+              Смотреть работы в Instagram ↗
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section section--surface" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Частые вопросы</h2>
+          </div>
+          <p class="section-desc">
+            Коротко о гарантии, совместимости и сроках установки.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Сохраняется ли заводская гарантия и штатная проводка?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Да. Мы подключаем оборудование через штатные переходные колодки Pin-to-Pin без резки проводов и скруток. При необходимости все можно вернуть в заводской вид без следов.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Будут ли работать кнопки на руле, штатная камера и усилитель JBL / Harman?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Да. Под каждую комплектацию подбираем правильный CANBUS-адаптер: сохраняются кнопки руля, вывод климат-контроля, парктроники, штатная камера и премиальный звук.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Сколько времени занимает установка в студии?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Установка Android-магнитолы или кастомного руля занимает 2–3.5 часа. Система кругового обзора 360° с точной калибровкой по матам — 4–6 часов (в течение одного рабочего дня).</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Какое оборудование вы устанавливаете?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Работаем только с проверенными 8-ядерными Android-системами с экранами QLED 2K (Teyes и OEM+ решения), камерами на матрицах Sony и заводскими комплектующими для рулей.</p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Нужно ли записываться заранее или можно приехать сразу?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Лучше предварительно написать в WhatsApp или позвонить — мы уточним год и комплектацию, проверим наличие рамки и переходников на складе и забронируем удобное время в боксе.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -457,13 +608,13 @@
 
       <div class="footer__bottom">
         <span>© 2026 MSTF Tuning · Махачкала</span>
-        <span class="mono-label">OEM+ RETROFIT &amp; TUNING STUDIO</span>
+        <span class="mono-label">ТЮНИНГ И ДООСНАЩЕНИЕ АВТО</span>
       </div>
     </div>
   </footer>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр фотографии">
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр кейса">
     <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть">✕</button>
     <div class="lightbox__content">
       <img src="" alt="" id="lightboxImg" class="lightbox__img">
@@ -478,6 +629,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
