@@ -1173,7 +1173,8 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 18px;
+  gap: 12px;
+  padding: 14px 16px;
   border: 1px solid var(--border-dark);
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.02);
@@ -1182,6 +1183,34 @@ body.is-loaded .hero__specs { transition-delay: 0.48s; }
   font-weight: 500;
   text-align: left;
   transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.option-btn__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.option-btn__icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.option-btn:hover .option-btn__icon,
+.option-btn.is-selected .option-btn__icon {
+  color: #FFFFFF;
+  border-color: rgba(37, 99, 235, 0.55);
+  background: rgba(37, 99, 235, 0.14);
 }
 
 .option-btn:hover {

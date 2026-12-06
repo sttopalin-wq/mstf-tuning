@@ -148,6 +148,18 @@
     'Другая марка': ['Универсальный подбор']
   };
 
+  const BRAND_ICONS = {
+    'Toyota': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><ellipse cx="12" cy="12" rx="3.2" ry="6.4"/><ellipse cx="12" cy="9.6" rx="6.2" ry="2.3"/></svg>`,
+    'Mercedes-Benz': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.8v9.2M12 12l7.9 4.7M12 12L4.1 16.7" stroke-linecap="round"/></svg>`,
+    'BMW': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 6.5A5.5 5.5 0 0 1 17.5 12H12V6.5z" fill="currentColor" stroke="none"/><path d="M12 17.5A5.5 5.5 0 0 1 6.5 12H12v5.5z" fill="currentColor" stroke="none"/></svg>`,
+    'Lexus': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><path d="M13.2 7.5L8.8 14.5h6.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    'Kia': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15V9l4 3-4 3m4-3l3-3v6m3.5 0V9l4.5 6V9"/></svg>`,
+    'Hyundai': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="12" rx="9.5" ry="6.2"/><path d="M8.8 8.2l-1.6 7.6M16.8 8.2l-1.6 7.6M8.2 12h7.6" stroke-linecap="round"/></svg>`,
+    'Volkswagen': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 6.2L12 14.2l4.5-8"/><path d="M6.2 9.8l3.5 7.4L12 13l2.3 4.2 3.5-7.4"/></svg>`,
+    'Lada': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="5.8"/><path d="M7 14.2h9.5l1.3-1.8H8.2L12 8.2v4.2"/></svg>`,
+    'Другая марка': `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2v6.3M4.5 9.5l5.4 1.8M19.5 9.5l-5.4 1.8"/></svg>`
+  };
+
   const YEARS = ['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2010–2014'];
 
   const SERVICES_CATALOG = [
@@ -336,7 +348,14 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `option-btn ${state.brand === brand ? 'is-selected' : ''}`;
-      btn.innerHTML = `<span>${brand}</span><span class="option-btn__arrow">→</span>`;
+      const iconSvg = BRAND_ICONS[brand] || BRAND_ICONS['Другая марка'];
+      btn.innerHTML = `
+        <span class="option-btn__brand">
+          <span class="option-btn__icon" aria-hidden="true">${iconSvg}</span>
+          <span>${brand}</span>
+        </span>
+        <span class="option-btn__arrow">→</span>
+      `;
       btn.addEventListener('click', () => selectBrand(brand));
       brandGrid.appendChild(btn);
     });
