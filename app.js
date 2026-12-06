@@ -218,9 +218,60 @@
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
-  // --- Header Scroll, Progress Hairline & Concept 5: Editorial Portal Scroll-Zoom ---
+  // --- Header Scroll, Progress Hairline, Portal Zoom & Centered Scroll Theater ---
   const header = document.getElementById('header');
   const scrollProgress = document.getElementById('scrollProgress');
+  const theaterSection = document.getElementById('services');
+  const theaterTabs = document.querySelectorAll('.theater-tab');
+  const theaterImgs = document.querySelectorAll('.theater-img');
+  const theaterTitle = document.getElementById('theaterTitle');
+  const theaterDesc = document.getElementById('theaterDesc');
+  const theaterCounter = document.getElementById('theaterCounter');
+
+  const THEATER_STAGES = [
+    {
+      title: 'Android-магнитолы и CarPlay',
+      desc: 'QLED 2K экраны, беспроводной Apple CarPlay и штатный звук.'
+    },
+    {
+      title: 'Камеры 360° и парковка',
+      desc: '4 камеры Sony, 3D-проекция и калибровка по разметке.'
+    },
+    {
+      title: 'Кастомные рули и анатомия',
+      desc: 'Карбон, перфорированная кожа, подогрев и рабочие лепестки.'
+    },
+    {
+      title: 'Подсветка и автоэлектрика',
+      desc: 'Контурный свет Ambient, активация опций и чип-тюнинг.'
+    }
+  ];
+
+  let activeTheaterIdx = 0;
+
+  function setTheaterStage(idx) {
+    const safeIdx = Math.max(0, Math.min(THEATER_STAGES.length - 1, idx));
+    if (safeIdx === activeTheaterIdx && theaterTitle && theaterTitle.textContent === THEATER_STAGES[safeIdx].title) return;
+    activeTheaterIdx = safeIdx;
+    theaterTabs.forEach((t) => t.classList.toggle('is-active', Number(t.dataset.stage) === safeIdx));
+    theaterImgs.forEach((img) => img.classList.toggle('is-active', Number(img.dataset.stageImg) === safeIdx));
+    if (theaterTitle) theaterTitle.textContent = THEATER_STAGES[safeIdx].title;
+    if (theaterDesc) theaterDesc.textContent = THEATER_STAGES[safeIdx].desc;
+    if (theaterCounter) theaterCounter.textContent = `0${safeIdx + 1} / 0${THEATER_STAGES.length}`;
+  }
+
+  theaterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.stage);
+      setTheaterStage(idx);
+      if (theaterSection) {
+        const scrollable = Math.max(theaterSection.offsetHeight - window.innerHeight, 1);
+        const targetY = theaterSection.offsetTop + (idx / THEATER_STAGES.length) * scrollable + 20;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    });
+  });
+
   let ticking = false;
 
   function onScroll() {
@@ -242,6 +293,19 @@
           portalFrame.style.transform = `scale(${scale.toFixed(4)})`;
           portalFrame.style.borderRadius = `${radius.toFixed(1)}px`;
         }
+        if (theaterSection) {
+          const rect = theaterSection.getBoundingClientRect();
+          const totalTravel = Math.max(theaterSection.offsetHeight - window.innerHeight, 1);
+          if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+            const p = Math.min(Math.max(-rect.top / totalTravel, 0), 0.999);
+            const idx = Math.floor(p * THEATER_STAGES.length);
+            setTheaterStage(idx);
+          } else if (rect.top > 0) {
+            setTheaterStage(0);
+          } else if (rect.bottom < window.innerHeight) {
+            setTheaterStage(THEATER_STAGES.length - 1);
+          }
+        }
         ticking = false;
       });
       ticking = true;
@@ -249,38 +313,6 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  // --- Apple Sticky Stage Scroll Observer ---
-  const stageChapters = document.querySelectorAll('.stage-chapter');
-  const stageImgs = document.querySelectorAll('.sticky-stage__img');
-  const stageCaption = document.getElementById('stageCaption');
-
-  function activateStage(idx, caption) {
-    stageChapters.forEach((c) => c.classList.toggle('is-active', c.dataset.stage === String(idx)));
-    stageImgs.forEach((img) => img.classList.toggle('is-active', img.dataset.stageImg === String(idx)));
-    if (stageCaption && caption) stageCaption.textContent = caption;
-  }
-
-  if (stageChapters.length > 0) {
-    stageChapters.forEach((chapter) => {
-      chapter.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        activateStage(chapter.dataset.stage, chapter.dataset.caption);
-      });
-    });
-
-    if ('IntersectionObserver' in window) {
-      const stageObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            activateStage(entry.target.dataset.stage, entry.target.dataset.caption);
-          }
-        });
-      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.1 });
-
-      stageChapters.forEach((chapter) => stageObserver.observe(chapter));
-    }
-  }
 
   // --- Reveal on Scroll ---
   const revealEls = document.querySelectorAll('.reveal');

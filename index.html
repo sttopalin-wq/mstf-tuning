@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <!-- Scroll Progress Hairline -->
@@ -216,57 +216,38 @@
       </div>
     </div>
 
-    <!-- Services Section: Apple Sticky Stage (1) -->
-    <section class="section section--light" id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
+    <!-- Services Section: Centered Apple Scroll Theater -->
+    <section class="theater-section" id="services">
+      <div class="theater-sticky">
+        <div class="container theater-container">
+          <div class="theater-top">
             <h2 class="section-title">Что мы делаем</h2>
-          </div>
-          <p class="section-desc">
-            Штатные кнопки руля, парктроники и климат-контроль работают как с завода.
-          </p>
-        </div>
-
-        <div class="sticky-stage" id="stickyStage">
-          <div class="sticky-stage__media">
-            <div class="sticky-stage__frame">
-              <img src="assets/images/android-headunit.jpg" alt="Android-магнитолы и CarPlay" class="sticky-stage__img is-active" data-stage-img="0">
-              <img src="assets/images/camera-360.jpg" alt="Камеры 360 и парковочные системы" class="sticky-stage__img" data-stage-img="1">
-              <img src="assets/images/custom-steering.jpg" alt="Кастомные рули и анатомия" class="sticky-stage__img" data-stage-img="2">
-              <img src="assets/images/installation-process.jpg" alt="Автоэлектрика и монтаж Pin-to-Pin" class="sticky-stage__img" data-stage-img="3">
-              <div class="sticky-stage__caption" id="stageCaption">Android QLED 2K · CarPlay</div>
+            <div class="theater-tabs" id="theaterTabs" role="tablist" aria-label="Направления студии">
+              <button type="button" class="theater-tab is-active" data-stage="0">Мультимедиа</button>
+              <button type="button" class="theater-tab" data-stage="1">Камеры 360°</button>
+              <button type="button" class="theater-tab" data-stage="2">Рули</button>
+              <button type="button" class="theater-tab" data-stage="3">Электрика</button>
             </div>
           </div>
 
-          <div class="sticky-stage__chapters">
-            <article class="stage-chapter is-active" data-stage="0" data-caption="Android QLED 2K · CarPlay">
-              <span class="stage-chapter__tag">Мультимедиа</span>
-              <h3 class="stage-chapter__title">Android-магнитолы и CarPlay</h3>
-              <p class="stage-chapter__text">QLED 2K экраны, беспроводной Apple CarPlay и штатный звук.</p>
-              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
-            </article>
+          <div class="theater-stage">
+            <div class="theater-frame">
+              <img src="assets/images/android-headunit.jpg" alt="Android-магнитолы и CarPlay" class="theater-img is-active" data-stage-img="0">
+              <img src="assets/images/camera-360.jpg" alt="Камеры 360 и парковочные системы" class="theater-img" data-stage-img="1">
+              <img src="assets/images/custom-steering.jpg" alt="Кастомные рули и анатомия" class="theater-img" data-stage-img="2">
+              <img src="assets/images/installation-process.jpg" alt="Автоэлектрика и монтаж Pin-to-Pin" class="theater-img" data-stage-img="3">
+            </div>
 
-            <article class="stage-chapter" data-stage="1" data-caption="Круговой обзор 360° HD">
-              <span class="stage-chapter__tag">Обзор</span>
-              <h3 class="stage-chapter__title">Камеры 360° и парковка</h3>
-              <p class="stage-chapter__text">4 камеры Sony, 3D-проекция и калибровка по разметке.</p>
-              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
-            </article>
-
-            <article class="stage-chapter" data-stage="2" data-caption="Руль Carbon & Alcantara">
-              <span class="stage-chapter__tag">Интерьер</span>
-              <h3 class="stage-chapter__title">Кастомные рули и анатомия</h3>
-              <p class="stage-chapter__text">Карбон, перфорированная кожа, подогрев и рабочие лепестки.</p>
-              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
-            </article>
-
-            <article class="stage-chapter" data-stage="3" data-caption="Штатный монтаж Pin-to-Pin">
-              <span class="stage-chapter__tag">Электрика</span>
-              <h3 class="stage-chapter__title">Подсветка и автоэлектрика</h3>
-              <p class="stage-chapter__text">Контурный свет Ambient, активация опций и чип-тюнинг.</p>
-              <a href="#configurator" class="stage-chapter__link">Подобрать под авто →</a>
-            </article>
+            <div class="theater-info">
+              <div class="theater-info__text">
+                <h3 class="theater-info__title" id="theaterTitle">Android-магнитолы и CarPlay</h3>
+                <p class="theater-info__desc" id="theaterDesc">QLED 2K экраны, беспроводной Apple CarPlay и штатный звук.</p>
+              </div>
+              <div class="theater-info__actions">
+                <span class="theater-counter" id="theaterCounter">01 / 04</span>
+                <a href="#configurator" class="btn btn--dark-pill">Подобрать под авто →</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -560,6 +541,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
