@@ -795,36 +795,6 @@ body.is-loaded .hero__subtitle { transition-delay: 0.28s; }
 body.is-loaded .hero__cta-group { transition-delay: 0.38s; }
 body.is-loaded .hero__specs { transition-delay: 0.48s; }
 
-/* Architectural Ticker */
-.ticker {
-  background: #0D0E11;
-  border-top: 1px solid var(--border-dark);
-  border-bottom: 1px solid var(--border-dark);
-  overflow: hidden;
-  padding: 16px 0;
-  white-space: nowrap;
-}
-
-.ticker__track {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
-  color: var(--text-muted-light);
-  animation: tickerLoop 28s linear infinite;
-}
-
-.ticker__dot {
-  color: var(--accent);
-}
-
-@keyframes tickerLoop {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 .hero__subtitle {
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   color: rgba(244, 244, 246, 0.78);
