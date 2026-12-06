@@ -3,10 +3,10 @@
 
   const WHATSAPP_NUMBER = '79364443343';
 
-  // --- Concept 1: Ignition Sequence (Cockpit Wake-Up) ---
-  setTimeout(() => {
+  // --- Instant First Paint Reveal ---
+  requestAnimationFrame(() => {
     document.body.classList.add('is-loaded');
-  }, 480);
+  });
 
   // --- 360° Interior Turntable (Mouse Hover / Touch Swipe / Angle Click) ---
   const portalFrame = document.getElementById('portalFrame');
@@ -700,57 +700,82 @@
     }
   });
 
-  // --- Interactive Dark Studio Map (Leaflet) ---
+  // --- Lazy-Load Interactive Map Only When #contacts Approaches Viewport ---
   const mapEl = document.getElementById('studioMap');
-  if (mapEl && typeof window.L !== 'undefined') {
-    const coords = [42.966741, 47.398061];
-    const map = window.L.map(mapEl, {
-      center: coords,
-      zoom: 16,
-      scrollWheelZoom: false,
-      attributionControl: false
-    });
+  const yandexFrame = document.getElementById('yandexMapFrame');
+  let mapInitialized = false;
 
-    const osmTiles = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    });
-    osmTiles.addTo(map);
+  function initStudioMap() {
+    if (mapInitialized || !mapEl) return;
+    mapInitialized = true;
 
-    const pinIcon = window.L.divIcon({
-      className: 'mstf-pin',
-      html: '<div class="mstf-pin__core"></div>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9]
-    });
+    const cssLink = document.createElement('link');
+    cssLink.rel = 'stylesheet';
+    cssLink.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(cssLink);
 
-    const marker = window.L.marker(coords, { icon: pinIcon }).addTo(map);
-    marker.bindTooltip('<strong>MSTF Tuning</strong><br>просп. Али-Гаджи Акушинского, 427', {
-      permanent: true,
-      direction: 'top',
-      offset: [0, -12],
-      className: 'mstf-map-tooltip'
-    });
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = () => {
+      if (typeof window.L === 'undefined') return;
+      const coords = [42.966741, 47.398061];
+      const map = window.L.map(mapEl, {
+        center: coords,
+        zoom: 16,
+        scrollWheelZoom: false,
+        attributionControl: false
+      });
+
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+      }).addTo(map);
+
+      const pinIcon = window.L.divIcon({
+        className: 'mstf-pin',
+        html: '<div class="mstf-pin__core"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+
+      const marker = window.L.marker(coords, { icon: pinIcon }).addTo(map);
+      marker.bindTooltip('<strong>MSTF Tuning</strong><br>просп. Али-Гаджи Акушинского, 427', {
+        permanent: true,
+        direction: 'top',
+        offset: [0, -12],
+        className: 'mstf-map-tooltip'
+      });
+    };
+    document.body.appendChild(script);
+
+    if (yandexFrame && yandexFrame.dataset.src) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 3000) : null;
+      fetch('https://yandex.ru/map-widget/v1/', {
+        mode: 'no-cors',
+        signal: controller ? controller.signal : undefined
+      })
+        .then(() => {
+          if (timer) clearTimeout(timer);
+          yandexFrame.src = yandexFrame.dataset.src;
+          yandexFrame.addEventListener('load', () => {
+            yandexFrame.classList.add('is-ready');
+          }, { once: true });
+        })
+        .catch(() => {
+          if (timer) clearTimeout(timer);
+        });
+    }
   }
 
-  // --- Try Yandex Maps Widget (shows automatically if reachable, otherwise keeps dark OSM map) ---
-  const yandexFrame = document.getElementById('yandexMapFrame');
-  if (yandexFrame && yandexFrame.dataset.src) {
-    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
-    fetch('https://yandex.ru/map-widget/v1/', {
-      mode: 'no-cors',
-      signal: controller ? controller.signal : undefined
-    })
-      .then(() => {
-        if (timer) clearTimeout(timer);
-        yandexFrame.src = yandexFrame.dataset.src;
-        yandexFrame.addEventListener('load', () => {
-          yandexFrame.classList.add('is-ready');
-        }, { once: true });
-      })
-      .catch(() => {
-        if (timer) clearTimeout(timer);
-      });
+  if (mapEl && 'IntersectionObserver' in window) {
+    const mapObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        mapObserver.disconnect();
+        initStudioMap();
+      }
+    }, { rootMargin: '600px 0px' });
+    mapObserver.observe(mapEl);
+  } else if (mapEl) {
+    initStudioMap();
   }
 })();

@@ -11,8 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <!-- Scroll Progress Hairline -->
@@ -110,18 +109,12 @@
       <!-- Editorial Portal with 360° Interior Turntable -->
       <div class="portal-stage" id="portalStage">
         <div class="portal-frame portal-frame--turntable" id="portalFrame" tabindex="0" aria-label="Интерактивный осмотр салона на 360 градусов">
-          <div class="ignition-veil" id="ignitionVeil" aria-hidden="true">
-            <div class="ignition-veil__hud">
-              <span class="mono-label">IGNITION // ЗАПУСК СИСТЕМЫ</span>
-            </div>
-          </div>
-
           <div class="turntable-viewport" id="turntableViewport">
-            <img src="assets/images/turntable/angle-2-luxury.jpg" alt="Широкий кокпит Mercedes-Benz с цифровым экраном" class="turntable-frame is-active" data-angle="0">
-            <img src="assets/images/turntable/angle-0-cockpit.jpg" alt="Кастомный руль BMW M Carbon и цифровая приборка" class="turntable-frame" data-angle="1">
-            <img src="assets/images/android-headunit.jpg" alt="Центральная консоль с Android QLED 2K" class="turntable-frame" data-angle="2">
-            <img src="assets/images/camera-360.jpg" alt="Система кругового обзора 360° на экране" class="turntable-frame" data-angle="3">
-            <img src="assets/images/turntable/angle-4-ambient.jpg" alt="Контурная подсветка салона Ambient Light" class="turntable-frame" data-angle="4">
+            <img src="assets/images/turntable/angle-2-luxury.jpg" alt="Широкий кокпит Mercedes-Benz с цифровым экраном" class="turntable-frame is-active" data-angle="0" fetchpriority="high" decoding="sync">
+            <img src="assets/images/turntable/angle-0-cockpit.jpg" alt="Кастомный руль BMW M Carbon и цифровая приборка" class="turntable-frame" data-angle="1" decoding="async">
+            <img src="assets/images/android-headunit.jpg" alt="Центральная консоль с Android QLED 2K" class="turntable-frame" data-angle="2" decoding="async">
+            <img src="assets/images/camera-360.jpg" alt="Система кругового обзора 360° на экране" class="turntable-frame" data-angle="3" decoding="async">
+            <img src="assets/images/turntable/angle-4-ambient.jpg" alt="Контурная подсветка салона Ambient Light" class="turntable-frame" data-angle="4" decoding="async">
           </div>
 
           <div class="turntable-vignette" aria-hidden="true"></div>
@@ -170,10 +163,10 @@
 
           <div class="theater-stage">
             <div class="theater-frame">
-              <img src="assets/images/android-headunit.jpg" alt="Android-магнитолы и CarPlay" class="theater-img is-active" data-stage-img="0">
-              <img src="assets/images/camera-360.jpg" alt="Камеры 360 и парковочные системы" class="theater-img" data-stage-img="1">
-              <img src="assets/images/custom-steering.jpg" alt="Кастомные рули и анатомия" class="theater-img" data-stage-img="2">
-              <img src="assets/images/installation-process.jpg" alt="Автоэлектрика и монтаж Pin-to-Pin" class="theater-img" data-stage-img="3">
+              <img src="assets/images/android-headunit.jpg" alt="Android-магнитолы и CarPlay" class="theater-img is-active" data-stage-img="0" loading="lazy" decoding="async">
+              <img src="assets/images/camera-360.jpg" alt="Камеры 360 и парковочные системы" class="theater-img" data-stage-img="1" loading="lazy" decoding="async">
+              <img src="assets/images/custom-steering.jpg" alt="Кастомные рули и анатомия" class="theater-img" data-stage-img="2" loading="lazy" decoding="async">
+              <img src="assets/images/installation-process.jpg" alt="Автоэлектрика и монтаж Pin-to-Pin" class="theater-img" data-stage-img="3" loading="lazy" decoding="async">
             </div>
 
             <div class="theater-info">
@@ -628,7 +621,6 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>
