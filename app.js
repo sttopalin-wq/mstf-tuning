@@ -554,4 +554,37 @@
       closeLightbox();
     }
   });
+
+  // --- Interactive Dark Studio Map (Leaflet) ---
+  const mapEl = document.getElementById('studioMap');
+  if (mapEl && typeof window.L !== 'undefined') {
+    const coords = [42.966741, 47.398061];
+    const map = window.L.map(mapEl, {
+      center: coords,
+      zoom: 16,
+      scrollWheelZoom: false
+    });
+
+    const darkTiles = window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    });
+    darkTiles.addTo(map);
+
+    const pinIcon = window.L.divIcon({
+      className: 'mstf-pin',
+      html: '<div class="mstf-pin__core"></div>',
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+
+    const marker = window.L.marker(coords, { icon: pinIcon }).addTo(map);
+    marker.bindTooltip('<strong>MSTF Tuning</strong><br>просп. Али-Гаджи Акушинского, 427', {
+      permanent: true,
+      direction: 'top',
+      offset: [0, -12],
+      className: 'mstf-map-tooltip'
+    });
+  }
 })();
