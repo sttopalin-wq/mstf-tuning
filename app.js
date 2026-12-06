@@ -586,4 +586,25 @@
       className: 'mstf-map-tooltip'
     });
   }
+
+  // --- Try Yandex Maps Widget (shows automatically if reachable, otherwise keeps dark OSM map) ---
+  const yandexFrame = document.getElementById('yandexMapFrame');
+  if (yandexFrame && yandexFrame.dataset.src) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
+    fetch('https://yandex.ru/map-widget/v1/', {
+      mode: 'no-cors',
+      signal: controller ? controller.signal : undefined
+    })
+      .then(() => {
+        if (timer) clearTimeout(timer);
+        yandexFrame.src = yandexFrame.dataset.src;
+        yandexFrame.addEventListener('load', () => {
+          yandexFrame.classList.add('is-ready');
+        }, { once: true });
+      })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+      });
+  }
 })();
